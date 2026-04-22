@@ -1,0 +1,16 @@
+.env
+.env.local
+.env.*.local
+
+storage/cache/*.cache
+storage/cache/*.tmp
+
+node_modules/
+
+*.log
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
+*.swp

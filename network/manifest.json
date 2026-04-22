@@ -1,0 +1,18 @@
+{
+  "name": "Aana Network",
+  "short_name": "Aana Net",
+  "description": "Global entrepreneur networking community.",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/logo.png",             "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo.png",             "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/justaah-200x200.png",  "sizes": "200x200", "type": "image/png", "purpose": "any" }
+  ],
+  "categories": ["social", "business", "productivity"],
+  "lang": "en"
+}

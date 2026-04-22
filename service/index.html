@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aana Solutions — Your Tech Partner</title>
+<meta name="description" content="We partner with startups and businesses to design, build, and scale high-performance digital systems — from AI-powered platforms to blockchain infrastructure, e-commerce engines, and SaaS products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8f9fa;
+  --bg-card: #ffffff;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-bg: #eff6ff;
+  --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-w: 1200px;
+  --nav-h: 72px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { font-size: 2rem; font-weight: 700; margin-bottom: 12px; text-align: center; }
+.section-subtitle { font-size: 1.1rem; color: var(--text-muted); text-align: center; max-width: 640px; margin: 0 auto 56px; line-height: 1.7; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+  transition: box-shadow 0.3s;
+}
+.navbar.scrolled { box-shadow: var(--shadow-md); }
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between; height: 100%;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; color: var(--text);
+}
+.nav-brand img { height: 64px; width: auto; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--accent); transition: width 0.2s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.nav-toggle svg { width: 24px; height: 24px; stroke: var(--text); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: var(--nav-h);
+  background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 50%, #f5f0ff 100%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -150px; left: -150px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%);
+}
+.hero .container { position: relative; z-index: 1; text-align: center; padding: 60px 24px; }
+.hero-logo { height: 100px; width: auto; margin: 0 auto 24px; }
+.hero h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+.hero h1 span { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-tagline {
+  font-size: 1.3rem; font-weight: 500; color: var(--accent); margin-bottom: 24px;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.hero-desc {
+  font-size: 1.15rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 40px; line-height: 1.8;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-gradient); color: #fff; padding: 16px 36px;
+  border-radius: 50px; font-weight: 600; font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+
+/* ===== SERVICES ===== */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+}
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px 24px; cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.service-card:hover {
+  border-color: var(--accent); box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+.service-card.active {
+  border-color: var(--accent); box-shadow: 0 4px 20px rgba(37,99,235,0.12);
+  grid-column: 1 / -1;
+}
+.service-card-header { display: flex; align-items: flex-start; gap: 16px; }
+.service-icon {
+  width: 48px; height: 48px; min-width: 48px; border-radius: var(--radius-sm);
+  background: var(--accent-bg); display: flex; align-items: center; justify-content: center;
+}
+.service-icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.service-card-intro { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+.service-expand-icon {
+  position: absolute; top: 24px; right: 24px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--bg-alt); display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s, background 0.3s;
+}
+.service-card.active .service-expand-icon { transform: rotate(45deg); background: var(--accent-bg); }
+.service-expand-icon svg { width: 14px; height: 14px; stroke: var(--text-muted); fill: none; stroke-width: 2; }
+
+/* Sub-services accordion */
+.service-details {
+  display: none; margin-top: 28px; border-top: 1px solid var(--border); padding-top: 24px;
+}
+.service-card.active .service-details { display: block; }
+.sub-service { margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.sub-service-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; cursor: pointer; background: var(--bg-alt);
+  transition: background 0.2s; font-weight: 600; font-size: 0.95rem;
+}
+.sub-service-header:hover { background: var(--accent-bg); }
+.sub-service-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+.sub-service-toggle { transition: transform 0.3s; }
+.sub-service.open .sub-service-toggle { transform: rotate(180deg); }
+.sub-service-toggle svg { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; stroke-width: 2; }
+.sub-service-body { display: none; padding: 16px 20px; }
+.sub-service.open .sub-service-body { display: block; }
+.example-item {
+  padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; line-height: 1.7;
+}
+.example-item:last-child { border-bottom: none; }
+.example-item strong { color: var(--text); }
+.example-item span { color: var(--text-muted); }
+
+/* ===== HOW WE WORK ===== */
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  position: relative;
+}
+.process-grid::before {
+  content: ''; position: absolute; top: 40px; left: 12.5%; right: 12.5%; height: 2px;
+  background: var(--border); z-index: 0;
+}
+.process-step {
+  text-align: center; position: relative; z-index: 1;
+}
+.process-num {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 20px;
+  background: var(--accent-gradient); color: #fff; font-weight: 700; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.25);
+}
+.process-step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.process-step p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ===== WHY US ===== */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.why-card {
+  padding: 28px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); transition: all 0.3s;
+}
+.why-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.why-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.why-card h3 .why-icon {
+  width: 36px; height: 36px; min-width: 36px; border-radius: var(--radius-sm); background: var(--accent-bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.why-card h3 .why-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+.why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 46px; }
+
+/* ===== SOLUTIONS ===== */
+.solutions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.solution-card {
+  padding: 28px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); transition: all 0.3s;
+}
+.solution-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.solution-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+.solution-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
+.solution-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem;
+  background: var(--accent-bg); color: var(--accent); font-weight: 500;
+}
+
+/* ===== CONTACT ===== */
+.contact-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff;
+  padding: 96px 0;
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.contact-left h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 16px; }
+.contact-left p { font-size: 1.05rem; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 8px; }
+.contact-left .closing { font-style: italic; color: rgba(255,255,255,0.5); margin-top: 24px; font-size: 0.95rem; }
+.contact-info { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.contact-info li {
+  display: flex; align-items: flex-start; gap: 16px; font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+}
+.contact-info li svg { width: 22px; height: 22px; min-width: 22px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; margin-top: 2px; }
+.contact-info a { color: rgba(255,255,255,0.85); transition: color 0.2s; }
+.contact-info a:hover { color: var(--accent-light); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #12121e; color: rgba(255,255,255,0.4); text-align: center;
+  padding: 24px; font-size: 0.85rem;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; flex-direction: column; gap: 0;
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: #fff; border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-bottom: 1px solid var(--border); }
+  .nav-links a { display: block; padding: 16px 24px; font-size: 1rem; }
+  .nav-links a::after { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero h1 { font-size: 2rem; }
+  .hero-tagline { font-size: 1rem; }
+  .hero-desc { font-size: 1rem; }
+
+  .section { padding: 64px 0; }
+  .section-title { font-size: 1.6rem; }
+
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card.active { grid-column: auto; }
+
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-grid::before { display: none; }
+
+  .why-grid { grid-template-columns: 1fr; }
+  .solutions-grid { grid-template-columns: 1fr; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-left h2 { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.7rem; }
+  .process-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-brand">
+      <img src="logo.png" alt="Aana Solutions">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How We Work</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <img src="logo.png" alt="Aana Solutions" class="hero-logo">
+    <div class="hero-tagline">Your Tech Partner</div>
+    <h1>Build Scalable Systems.<br><span>Ship With Confidence.</span></h1>
+    <p class="hero-desc">We partner with startups and businesses to design, build, and scale high-performance digital systems — from AI-powered platforms to blockchain infrastructure, e-commerce engines, and SaaS products. Not a vendor who delivers code and disappears. A tech partner who architects, builds, and stays to help you scale.</p>
+    <a href="#contact" class="hero-cta">
+      Let's Talk
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section-title fade-in">What We Build</h2>
+    <p class="section-subtitle fade-in">From AI-powered platforms to blockchain infrastructure — explore our full range of capabilities.</p>
+
+    <div class="services-grid" id="servicesGrid">
+
+      <!-- 1. Product Engineering -->
+      <div class="service-card fade-in" data-service="1">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div>
+            <h3>Product Engineering</h3>
+            <p class="service-card-intro">End-to-end digital products from idea to production — designed for performance, flexibility, and long-term growth.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>SaaS Platform Development</strong><div class="sub-service-desc">Subscription-based platforms with tenant isolation, billing, and access control.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Multi-Tenant CRM Systems</strong> <span>— Lead management, deal pipelines, Kanban boards, and workflow automation. Each tenant gets isolated data, custom branding, and role-based access within a shared infrastructure.</span></div>
+              <div class="example-item"><strong>Content & Creator Platforms</strong> <span>— Subscription-based platforms where users generate, manage, and publish content. Credit-based billing with per-operation metering for AI features.</span></div>
+              <div class="example-item"><strong>White-Label SaaS Products</strong> <span>— Build once, sell many times. Reseller modules, feature gating per plan, custom branding per tenant, and API access tiers for partner distribution.</span></div>
+              <div class="example-item"><strong>Internal Back-Office Tools</strong> <span>— Admin panels, approval workflows, and operational dashboards for teams to manage day-to-day business processes from web or mobile.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Marketplace & Social Platforms</strong><div class="sub-service-desc">Platforms where users interact, transact, and share content.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Social Networks</strong> <span>— Instagram-style platforms with user feeds, media uploads, follow/like mechanics, and integrated commerce for selling products or services.</span></div>
+              <div class="example-item"><strong>OTT & Streaming Platforms</strong> <span>— Video and audio streaming with subscription access control, content libraries, and cross-platform delivery (web + mobile).</span></div>
+              <div class="example-item"><strong>Booking & Ticketing Platforms</strong> <span>— Tour packages, event tickets, or service bookings with on-site capabilities like Bluetooth pocket printer integration for instant receipts.</span></div>
+              <div class="example-item"><strong>Aggregation Dashboards</strong> <span>— Collect and surface data from multiple sources into a personalized, category-filtered dashboard for trend monitoring or competitive intelligence.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>API Design & Partner Integrations</strong><div class="sub-service-desc">Expose your platform's capabilities to third parties through well-designed APIs.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>REST API Architectures</strong> <span>— Swagger-documented APIs with versioning, rate limiting, API key auth, and comprehensive error handling. Built for external consumption from day one.</span></div>
+              <div class="example-item"><strong>Partner White-Label APIs</strong> <span>— Let third-party platforms offer your service under their own brand. Partners integrate via API and apply their own fee structure on top.</span></div>
+              <div class="example-item"><strong>Webhook & Event Systems</strong> <span>— Real-time event propagation to external systems. Order placed, payment received, user signed up — push events as they happen.</span></div>
+              <div class="example-item"><strong>Payment Gateway Integrations</strong> <span>— UPI, crypto wallets, subscription billing, and multi-gateway setups with fallback routing.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. AI & Automation -->
+      <div class="service-card fade-in" data-service="2">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/><circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/></svg></div>
+          <div>
+            <h3>AI & Automation</h3>
+            <p class="service-card-intro">Practical AI that solves real business problems — async job queues, retry logic, cost control, and human-in-the-loop where it matters.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>AI Content Generation Engines</strong><div class="sub-service-desc">Automate content creation at scale — text, images, and publishing workflows.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>AI Blog Generation</strong> <span>— Prompt-to-publish pipeline. AI generates SEO-optimized articles with headings, meta descriptions, and internal linking. One-click publishing to WordPress with image uploads.</span></div>
+              <div class="example-item"><strong>AI Image Generation</strong> <span>— Self-hosted text-to-image platform using ComfyUI/FLUX. No per-image API costs. Prompt management, NSFW filtering, and credit-based billing for monetization.</span></div>
+              <div class="example-item"><strong>Social Media Content Pipelines</strong> <span>— Generate, review, schedule, and auto-publish content across platforms. AI handles first drafts, humans approve and refine.</span></div>
+              <div class="example-item"><strong>Local LLM Integration</strong> <span>— Run AI models locally using Ollama to eliminate per-request API costs. Ideal for high-volume content generation where cloud API pricing becomes prohibitive.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>RAG Chatbots & Conversational AI</strong><div class="sub-service-desc">Chatbots grounded in your actual documents — not hallucinated responses.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Document-Grounded Chatbots</strong> <span>— Upload your docs, manuals, or knowledge base. The bot embeds them into a vector database and retrieves relevant context to generate accurate, citation-backed responses.</span></div>
+              <div class="example-item"><strong>Multi-Channel Deployment</strong> <span>— Deploy the same bot across Telegram, WhatsApp, and web widgets. Single brain, multiple interfaces.</span></div>
+              <div class="example-item"><strong>Healthcare Communication Bots</strong> <span>— Bridge patient-doctor conversations via WhatsApp. Medical coordinators handle routine queries. Doctors intervene only when clinical attention is needed.</span></div>
+              <div class="example-item"><strong>Structured Conversational Flows</strong> <span>— Pre-defined conversation trees for customer support, telecom queries, or onboarding. Users select options to navigate and resolve issues without human agents.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>AI-Powered Testing & Quality</strong><div class="sub-service-desc">AI-driven test generation and orchestration to reduce manual effort.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Blackbox Testing Platforms</strong> <span>— Test any software at any scale and module level without source code access. Import raw data, filter representative subsets covering edge cases, and auto-generate test cases.</span></div>
+              <div class="example-item"><strong>Workflow Orchestration for Testing</strong> <span>— Chain test steps using Camunda or n8n. Define complex test pipelines with conditions, parallel execution, and automated reporting.</span></div>
+              <div class="example-item"><strong>AI Agents with MCP</strong> <span>— AI agents that understand your application context and generate meaningful test scenarios, reducing the manual effort of writing test cases from scratch.</span></div>
+              <div class="example-item"><strong>Module Proxy Testing</strong> <span>— For clients who cannot share internals — proxy individual modules and test them in isolation through controlled interfaces.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Workflow Automation & AI Agents</strong><div class="sub-service-desc">Trigger-based workflows and intelligent agents for repetitive processes.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Multi-Step Automation Pipelines</strong> <span>— Trigger, Condition, Delay, Action chains. When a lead fills a form, wait 2 hours, check if they opened the email, then send a WhatsApp follow-up.</span></div>
+              <div class="example-item"><strong>AI Agent Orchestration</strong> <span>— Agents that use multiple tools (APIs, databases, file systems) to complete complex tasks autonomously using MCP (Model Context Protocol).</span></div>
+              <div class="example-item"><strong>Background Job Queue Systems</strong> <span>— Async workers with database-level locking for reliable concurrent processing. Independent daemons for different task types running in parallel.</span></div>
+              <div class="example-item"><strong>Auto-Reply & Engagement Bots</strong> <span>— Automated enquiry handlers across WhatsApp, Telegram, and Instagram. Qualify leads, answer FAQs, and route complex queries to humans.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Blockchain & Web3 -->
+      <div class="service-card fade-in" data-service="3">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="6" height="6" rx="1"/><rect x="9" y="4" width="6" height="6" rx="1"/><rect x="17" y="4" width="6" height="6" rx="1"/><rect x="5" y="14" width="6" height="6" rx="1"/><rect x="13" y="14" width="6" height="6" rx="1"/><line x1="4" y1="10" x2="8" y2="14"/><line x1="12" y1="10" x2="8" y2="14"/><line x1="12" y1="10" x2="16" y2="14"/><line x1="20" y1="10" x2="16" y2="14"/></svg></div>
+          <div>
+            <h3>Blockchain & Web3</h3>
+            <p class="service-card-intro">Blockchain systems built for real business utility — security, gas efficiency, and regulatory awareness across Ethereum, TRON, and Story Protocol.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>RWA Tokenization</strong><div class="sub-service-desc">Convert physical and intangible assets into tradeable on-chain tokens.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Real Estate Tokenization</strong> <span>— Convert property ownership into digital tokens. Enable fractional investment in commercial or residential properties. Investors buy tokens representing shares of a building, earning proportional rental income via smart contracts.</span></div>
+              <div class="example-item"><strong>Creative Asset Tokenization</strong> <span>— Tokenize music rights, film IP, visual art, and literary works. Creators retain ownership while licensing and royalty payments flow on-chain. Built on Story Protocol for IP management.</span></div>
+              <div class="example-item"><strong>Commodity Tokenization</strong> <span>— Represent gold, agricultural produce, or warehouse inventory as digital tokens. Enable transparent supply chain financing where token holders have verifiable claims on physical goods.</span></div>
+              <div class="example-item"><strong>Revenue-Share Tokenization</strong> <span>— Convert future revenue streams into investable tokens. SaaS subscription revenue, rental income, or royalty streams become tradeable assets with automatic revenue distribution.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Token Economy Design & Reward Systems</strong><div class="sub-service-desc">Token models that drive real user behavior — engagement, retention, and growth.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>User Engagement Rewards</strong> <span>— Issue tokens for actions like URL clicks, content creation, referrals, or platform usage. Users earn and redeem within your ecosystem.</span></div>
+              <div class="example-item"><strong>Loyalty & Rewards Programs</strong> <span>— Blockchain-backed loyalty points for e-commerce. Transparent balances, transferable between users, and redeemable across partner merchants.</span></div>
+              <div class="example-item"><strong>Utility Token Design</strong> <span>— Tokens that unlock platform features, gate premium content, or grant governance rights. Tokenomics aligned with platform growth.</span></div>
+              <div class="example-item"><strong>Vesting & Distribution Contracts</strong> <span>— Smart contracts with cliff periods, linear vesting schedules, and milestone-based unlocks for team tokens, investor allocations, and advisor grants.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Staking & DeFi Mechanisms</strong><div class="sub-service-desc">Staking systems where users lock tokens and earn yield with secure smart contracts.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Yield Staking Platforms</strong> <span>— Users stake tokens, earn rewards proportional to their stake and lock duration. Secure reward calculation on Ethereum and EVM-compatible chains.</span></div>
+              <div class="example-item"><strong>Multi-Tier Staking</strong> <span>— Different lock periods (30/90/180/365 days) with tiered reward rates. Longer lock = higher APY. Early withdrawal penalties enforced on-chain.</span></div>
+              <div class="example-item"><strong>Governance Staking</strong> <span>— Token holders stake to gain voting power on protocol decisions. Proposal creation, voting periods, and execution tied to staking contracts.</span></div>
+              <div class="example-item"><strong>Liquidity Pool Integration</strong> <span>— Automated market maker (AMM) mechanics for token pairs. Provide liquidity, earn trading fees, and participate in yield farming programs.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Smart Contract Development</strong><div class="sub-service-desc">Write, deploy, and secure smart contracts across EVM-compatible blockchains.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Solidity Development</strong> <span>— Smart contracts for Ethereum, Polygon, BSC, Story Protocol. Token standards (ERC-20, ERC-721, ERC-1155), custom logic, and gas-optimized implementations.</span></div>
+              <div class="example-item"><strong>Platform Crypto Wallets</strong> <span>— Centralized custody wallet systems for platforms. Each user gets a wallet for funding, transacting, and withdrawing — managed internally.</span></div>
+              <div class="example-item"><strong>Contract Upgrade Patterns</strong> <span>— Proxy contracts (UUPS, Transparent Proxy) for upgradeability without redeployment. Migrate logic while preserving state and user balances.</span></div>
+              <div class="example-item"><strong>Security Review & Testing</strong> <span>— Comprehensive testing with edge case coverage. Reentrancy guards, overflow checks, access control validation, and gas profiling before mainnet deployment.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Scalable Architecture & Backend -->
+      <div class="service-card fade-in" data-service="4">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1.5"/><circle cx="6" cy="18" r="1.5"/></svg></div>
+          <div>
+            <h3>Scalable Architecture & Backend</h3>
+            <p class="service-card-intro">Architecture decisions made in month one determine whether a system survives month twelve. Backends that handle growth without rewriting.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>System Architecture & Design</strong><div class="sub-service-desc">Get the foundation right before writing code.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Multi-Tenant Architecture</strong> <span>— Shared-database with row-level tenant isolation. Tenant-aware routing, data segregation, and per-tenant configuration without the cost of separate databases.</span></div>
+              <div class="example-item"><strong>Event-Driven Architecture</strong> <span>— Message queues, event buses, and async workers for decoupled systems that scale independently. Kafka, RabbitMQ, or database-backed queues depending on scale and budget.</span></div>
+              <div class="example-item"><strong>Microservice Decomposition</strong> <span>— Break monoliths into services with clear boundaries, API contracts, and independent deployment. Only when complexity justifies it.</span></div>
+              <div class="example-item"><strong>Cost-Optimized Infrastructure</strong> <span>— Self-hosted AI backends on your own GPU instead of per-request cloud API costs. Every architecture decision considers your runway.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Background Processing & Job Queues</strong><div class="sub-service-desc">Handle heavy work without blocking your users.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Async Job Queue Systems</strong> <span>— Database-level locking (FOR UPDATE SKIP LOCKED) for reliable job distribution across multiple workers. No message broker overhead for small-to-medium scale.</span></div>
+              <div class="example-item"><strong>Independent Worker Daemons</strong> <span>— Separate workers for different task types (text processing, image generation, email sending) running in parallel without interference.</span></div>
+              <div class="example-item"><strong>Retry Logic & Dead-Letter Handling</strong> <span>— Failed jobs retry with exponential backoff. Permanently failed jobs land in a dead-letter queue for manual review.</span></div>
+              <div class="example-item"><strong>Real-Time Processing Pipelines</strong> <span>— Stream processing for data that cannot wait. Event ingestion, validation, transformation, and storage in near real-time.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Auth, Security & Access Control</strong><div class="sub-service-desc">Security is not a feature — it is the foundation.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>JWT & API Key Authentication</strong> <span>— Stateless JWT tokens for user sessions. API keys for machine-to-machine communication. Token refresh, revocation, and expiry management.</span></div>
+              <div class="example-item"><strong>Role-Based Access Control (RBAC)</strong> <span>— Custom roles with granular permissions. Admin, manager, agent, viewer — each with precisely scoped access. Assignable per user per tenant.</span></div>
+              <div class="example-item"><strong>Secure File Serving</strong> <span>— Images and documents stored outside the webroot. Served via application-level proxy with UUID-based filenames.</span></div>
+              <div class="example-item"><strong>Rate Limiting & Abuse Prevention</strong> <span>— Per-user and per-IP rate limiting. Temporary email blocking, NSFW content filtering, and automated throttling.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Database Design & Optimization</strong><div class="sub-service-desc">The right schema and database for the right access pattern.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Multi-Database Architectures</strong> <span>— MySQL for transactional data, vector databases for AI embeddings, Redis for caching. Pick the right tool for each access pattern.</span></div>
+              <div class="example-item"><strong>Schema Design for SaaS</strong> <span>— Tenant isolation columns, audit trails, soft deletes, and indexing strategies that work at scale.</span></div>
+              <div class="example-item"><strong>Query Optimization</strong> <span>— Slow query analysis, composite index design, connection pooling, and query plan reviews. Fix the query before throwing hardware at it.</span></div>
+              <div class="example-item"><strong>Data Retention & Archival</strong> <span>— Policies for aging out old data, archiving to cold storage, and maintaining compliance with data retention regulations.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Communication & Fintech -->
+      <div class="service-card fade-in" data-service="5">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div>
+            <h3>Communication & Fintech</h3>
+            <p class="service-card-intro">Systems that move money and messages — reliable, auditable, and compliant. Payment rails and multi-channel messaging for real transactions.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Payment & Fintech Systems</strong><div class="sub-service-desc">Move money securely across borders and payment methods.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Cross-Border Money Transfer</strong> <span>— Partner-facing APIs that enable third-party platforms to offer money transfer services under their own brand. Multi-currency support with configurable fee structures.</span></div>
+              <div class="example-item"><strong>UPI Payment Integration</strong> <span>— Accept UPI payments with admin approval workflows. Credit verification, payment confirmation, and automated balance top-ups.</span></div>
+              <div class="example-item"><strong>Credit-Based Billing Systems</strong> <span>— Per-operation metering where users buy credits and spend them on platform actions. Usage tracking, balance management, and top-up flows.</span></div>
+              <div class="example-item"><strong>Platform Crypto Wallets</strong> <span>— Internal wallet systems where each user gets a centralized wallet for funding, transacting, and withdrawing. Full ledger with transaction history.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>WhatsApp & Telegram Bot Development</strong><div class="sub-service-desc">Automate conversations on the channels your customers already use.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Healthcare WhatsApp Bots</strong> <span>— Patient-doctor coordination where a medical coordinator handles routine queries. Doctors review summaries and intervene only when clinical attention is needed.</span></div>
+              <div class="example-item"><strong>RAG-Powered AI Bots</strong> <span>— Chatbots that answer questions using your company's documents as the knowledge source. Deploy on Telegram or WhatsApp with accurate, grounded responses.</span></div>
+              <div class="example-item"><strong>Multi-Channel Campaign Management</strong> <span>— Send campaigns across Email, SMS, WhatsApp, and RCS from a single platform. Template management, scheduling, and engagement analytics.</span></div>
+              <div class="example-item"><strong>Automated Enquiry Handlers</strong> <span>— Bots that qualify leads, answer FAQs, collect information, and route complex queries to the right human agent.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Voice & Telephony Systems</strong><div class="sub-service-desc">Automated voice and SMS systems for outreach and support.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>IVR & Automated Telecalling</strong> <span>— Outbound voice calls with interactive response handling. Menu navigation, input collection, and call routing using VoiceXML.</span></div>
+              <div class="example-item"><strong>SMS Gateway Automation</strong> <span>— Automated SMS bots for notifications, OTP delivery, confirmations, and two-way conversational SMS.</span></div>
+              <div class="example-item"><strong>WebRTC Audio Streaming</strong> <span>— Real-time audio streaming via channels. Podcast social networking where subscribers listen to paid content and followers can join along for free.</span></div>
+              <div class="example-item"><strong>Outbound Voice Campaigns</strong> <span>— Automated telecalling for confirmations, reminders, surveys, and support follow-ups with response tracking.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. E-Commerce -->
+      <div class="service-card fade-in" data-service="6">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <div>
+            <h3>E-Commerce Solutions</h3>
+            <p class="service-card-intro">Commerce systems that sell — from custom marketplaces to WooCommerce storefronts with checkout, inventory, and payments on day one.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Custom E-Commerce Platforms</strong><div class="sub-service-desc">Commerce experiences tailored to your business model.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Multi-Vendor Marketplaces</strong> <span>— Multiple sellers list products, manage inventory, and receive payouts. Vendor dashboards, commission structures, and centralized order management.</span></div>
+              <div class="example-item"><strong>Subscription Commerce</strong> <span>— Recurring product or service subscriptions with automated billing, renewal reminders, plan upgrades/downgrades, and churn management.</span></div>
+              <div class="example-item"><strong>Product Catalog & Inventory</strong> <span>— Searchable catalogs with categories, variants, stock tracking, low-stock alerts, and bulk import/export.</span></div>
+              <div class="example-item"><strong>Service Marketplaces</strong> <span>— Platforms for selling services with booking calendars, provider profiles, and review systems.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>WooCommerce & WordPress Commerce</strong><div class="sub-service-desc">Extend WordPress into a full commerce engine.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Custom WooCommerce Plugins</strong> <span>— Purpose-built plugins for your workflow. Secure API connectors for publishing products, syncing inventory, or automating order processing from external systems.</span></div>
+              <div class="example-item"><strong>Payment Gateway Integration</strong> <span>— Connect any payment provider — UPI, Razorpay, Stripe, crypto wallets — with custom checkout flows and fallback routing.</span></div>
+              <div class="example-item"><strong>Product Management Automation</strong> <span>— Auto-publish products from external sources directly to WooCommerce with images, descriptions, and SEO metadata.</span></div>
+              <div class="example-item"><strong>Order Workflow Customization</strong> <span>— Custom order statuses, automated fulfillment triggers, vendor notification chains, and post-purchase email sequences.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Shopping Cart & Checkout</strong><div class="sub-service-desc">The checkout is where revenue happens — fast, reliable, and flexible.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Cart Logic & Session Management</strong> <span>— Persistent carts across sessions and devices. Guest checkout, saved carts, abandoned cart recovery, and cart merging on login.</span></div>
+              <div class="example-item"><strong>Coupon & Discount Engines</strong> <span>— Percentage, flat, BOGO, first-purchase, referral codes, and flash sales. Stackable or exclusive rules.</span></div>
+              <div class="example-item"><strong>Multi-Currency & Localization</strong> <span>— Display prices in local currency, calculate taxes per region, and handle currency conversion for cross-border sales.</span></div>
+              <div class="example-item"><strong>Tax Calculation & Compliance</strong> <span>— GST, VAT, or sales tax calculation based on buyer location. Tax invoicing, reporting, and accounting system integration.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Order Management & Fulfillment</strong><div class="sub-service-desc">Track every order from click to delivery.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Order Tracking Systems</strong> <span>— Real-time order status updates with SMS/email/WhatsApp notifications at each stage.</span></div>
+              <div class="example-item"><strong>Vendor Dashboards</strong> <span>— Seller-facing panels to manage products, view orders, process shipments, and track earnings. Commission deductions and payout schedules.</span></div>
+              <div class="example-item"><strong>Shipping Integrations</strong> <span>— Connect with shipping providers for label generation, rate calculation, and tracking number sync. Multi-carrier support.</span></div>
+              <div class="example-item"><strong>Returns & Refund Management</strong> <span>— Return request flows, refund approval workflows, inventory restocking on returns, and customer communication at each step.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Digital Marketing & Growth -->
+      <div class="service-card fade-in" data-service="7">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div>
+            <h3>Digital Marketing & Growth</h3>
+            <p class="service-card-intro">Marketing infrastructure that you own and control — drive traffic, capture leads, and convert them into customers.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Landing Page & Funnel Builders</strong><div class="sub-service-desc">High-converting pages without depending on external page builders.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Drag-and-Drop Page Builders</strong> <span>— Custom landing page builders with form capture, image galleries, testimonial sections, and CTA blocks. Publish under your own domain.</span></div>
+              <div class="example-item"><strong>Form Capture & Lead Collection</strong> <span>— Embedded forms that capture visitor data, validate inputs, and push leads directly into your CRM pipeline with source attribution.</span></div>
+              <div class="example-item"><strong>UTM Tracking & Attribution</strong> <span>— Track which campaign, source, and medium brought each visitor. Full attribution chain from ad click to deal close.</span></div>
+              <div class="example-item"><strong>A/B Testing Infrastructure</strong> <span>— Serve different page variants to different visitors. Track conversion rates per variant and automatically promote the winner.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>SEO & Content Automation</strong><div class="sub-service-desc">Generate and publish SEO-optimized content at scale using AI.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>AI-Powered SEO Blog Generation</strong> <span>— Input a topic or keyword, get a fully structured article with headings, meta descriptions, internal links, and keyword density optimization. One-click publish to WordPress.</span></div>
+              <div class="example-item"><strong>Keyword Research & Content Planning</strong> <span>— Identify high-value keywords, map content clusters, and generate content calendars that build topical authority systematically.</span></div>
+              <div class="example-item"><strong>Auto-Publishing Pipelines</strong> <span>— AI generates content, human reviews, one-click publish to WordPress/WooCommerce with featured images, categories, tags, and SEO metadata.</span></div>
+              <div class="example-item"><strong>Content Repurposing</strong> <span>— Turn one long-form article into social media posts, email newsletters, and short-form content for multiple distribution channels.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Campaign Management</strong><div class="sub-service-desc">Multi-channel marketing campaigns from a single system.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Email Campaigns</strong> <span>— Template builder, contact segmentation, scheduled sending, open/click tracking, and bounce/unsubscribe management. No per-email SaaS fees.</span></div>
+              <div class="example-item"><strong>SMS & WhatsApp Campaigns</strong> <span>— Bulk messaging with personalization, delivery tracking, and opt-out compliance. Template approval workflows for WhatsApp Business API.</span></div>
+              <div class="example-item"><strong>RCS Messaging</strong> <span>— Rich Communication Services for branded messaging with carousels, buttons, and media — the next generation of business SMS.</span></div>
+              <div class="example-item"><strong>Campaign Analytics</strong> <span>— Delivery rates, open rates, click-through rates, conversion tracking, and ROI calculation per campaign and per channel.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Lead Generation & CRM Integration</strong><div class="sub-service-desc">Capture leads and move them through your pipeline automatically.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Lead Capture Systems</strong> <span>— Forms, chatbots, and landing pages all feeding into a unified lead database with source tracking and duplicate detection.</span></div>
+              <div class="example-item"><strong>Lead Scoring & Qualification</strong> <span>— Assign scores based on engagement. Auto-qualify hot leads and route them to sales.</span></div>
+              <div class="example-item"><strong>Pipeline Automation</strong> <span>— When a lead hits a stage, trigger actions: send an email, assign to a rep, create a task, schedule a follow-up. Kanban board visualization for deal tracking.</span></div>
+              <div class="example-item"><strong>CRM Dashboard & Reporting</strong> <span>— Contact management, company profiles, deal values, win/loss analysis, and sales forecasting. All accessible via API.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Data & Real-Time Processing -->
+      <div class="service-card fade-in" data-service="8">
+        <div class="service-expand-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="service-card-header">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div>
+            <h3>Data & Real-Time Processing</h3>
+            <p class="service-card-intro">Turn raw data into reliable, real-time insights — from algorithmic trading to trend aggregation and analytics dashboards.</p>
+          </div>
+        </div>
+        <div class="service-details">
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Algorithmic Trading & Financial Data</strong><div class="sub-service-desc">Automated systems that trade and analyze markets with precision.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Automated Trading Bots</strong> <span>— Python-based bots that trade XAUUSD (Gold) and other instruments via MetaTrader 5. Multi-factor strategies with approximately 10% monthly returns over the long term.</span></div>
+              <div class="example-item"><strong>Real-Time Market Data Processing</strong> <span>— Ingest and process tick data, candlestick patterns, and technical indicators in real-time for trading decisions.</span></div>
+              <div class="example-item"><strong>Backtesting Frameworks</strong> <span>— Test strategies against historical data before risking capital. Walk-forward analysis, drawdown calculation, and Sharpe ratio optimization.</span></div>
+              <div class="example-item"><strong>Risk Management Systems</strong> <span>— Position sizing algorithms, stop-loss automation, maximum drawdown limits, and portfolio exposure controls.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Web Scraping & Data Aggregation</strong><div class="sub-service-desc">Collect structured data from unstructured sources at scale.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>Trend Aggregation</strong> <span>— Scrape social media platforms, news sites, and forums. Surface trending topics with category filtering and sentiment tagging.</span></div>
+              <div class="example-item"><strong>Competitive Intelligence</strong> <span>— Monitor competitor pricing, product listings, and feature changes. Automated alerts when something meaningful changes.</span></div>
+              <div class="example-item"><strong>Job Market Scrapers</strong> <span>— Find remote opportunities, company career pages, and freelance gigs. Filter by skills, location, and compensation.</span></div>
+              <div class="example-item"><strong>Automated Data Pipelines</strong> <span>— Scheduled scraping with deduplication, validation, and storage. Retry logic for transient failures and alerting for structural changes.</span></div>
+            </div>
+          </div>
+          <div class="sub-service">
+            <div class="sub-service-header" onclick="toggleSub(this)">
+              <div><strong>Analytics & Dashboards</strong><div class="sub-service-desc">Measure what matters and make it visible.</div></div>
+              <div class="sub-service-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            </div>
+            <div class="sub-service-body">
+              <div class="example-item"><strong>URL Analytics & Tracking</strong> <span>— Click-through rates, geographic distribution, device breakdowns, and referral sources for shortened URLs and campaign links.</span></div>
+              <div class="example-item"><strong>UTM & Marketing Attribution</strong> <span>— Full-funnel tracking from ad impression to purchase. Attribute revenue to specific campaigns, channels, and content pieces.</span></div>
+              <div class="example-item"><strong>Operational Dashboards</strong> <span>— Monitor AI generation pipelines, payment processing, user registrations, and system health. Real-time metrics with historical trends.</span></div>
+              <div class="example-item"><strong>SLA Tracking & Performance Monitoring</strong> <span>— Measure response times, resolution rates, and uptime against defined service level agreements. Automated alerting on breaches.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW WE WORK ===== -->
+<section class="section section-alt" id="process">
+  <div class="container">
+    <h2 class="section-title fade-in">How We Work</h2>
+    <p class="section-subtitle fade-in">A partnership model designed for clarity, speed, and long-term success.</p>
+    <div class="process-grid">
+      <div class="process-step fade-in">
+        <div class="process-num">1</div>
+        <h3>Discover</h3>
+        <p>Understand the business problem, not just the feature request. Map out user flows, data models, and integration points. Identify what to build, what to buy, and what to skip.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-num">2</div>
+        <h3>Architect</h3>
+        <p>Design the system before writing code. Database schema, API contracts, auth model, deployment strategy. Document decisions so the team can move fast with clarity.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-num">3</div>
+        <h3>Build & Ship</h3>
+        <p>Iterative development with working demos every week. Production-grade from sprint one — error handling, logging, security, and deployment automation.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="process-num">4</div>
+        <h3>Scale & Support</h3>
+        <p>Performance tuning, cost optimization, and architecture evolution as the product grows. Not a handoff — a continued partnership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section" id="why">
+  <div class="container">
+    <h2 class="section-title fade-in">Why Partner With Us</h2>
+    <p class="section-subtitle fade-in">What makes working with us different from hiring a typical dev agency.</p>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Architect Who Codes</h3>
+        <p>Not a manager who delegates. We design the system and build the critical paths ourselves.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>20+ Years, Zero Hype</h3>
+        <p>Every recommendation comes from building and shipping production systems, not reading about them.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12l-2-4z"/></svg></span>True Full-Stack</h3>
+        <p>From Solidity smart contracts to PHP backends to Python trading bots to React frontends. One team that sees the whole picture.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>Cost-Conscious by Default</h3>
+        <p>Self-hosted LLMs over API calls. Shared databases over per-tenant instances. Every architecture decision considers your runway.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>Startup-Speed, Enterprise-Quality</h3>
+        <p>JWT auth, RBAC, rate limiting, and audit trails from day one — not bolted on later.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h3><span class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Partner, Not Vendor</h3>
+        <p>We do not disappear after deployment. We stay to help you scale, debug production issues, and evolve the architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== READY-TO-DEPLOY SOLUTIONS ===== -->
+<section class="section section-alt" id="solutions">
+  <div class="container">
+    <h2 class="section-title fade-in">Ready-to-Deploy Solutions</h2>
+    <p class="section-subtitle fade-in">Battle-tested systems ready to customize for your use case. Deploy in days, not months.</p>
+    <div class="solutions-grid">
+      <div class="solution-card fade-in">
+        <h3>White-Label CRM</h3>
+        <p>Multi-tenant CRM with leads, deals, workflow automation, multi-channel campaigns, and reseller module.</p>
+        <span class="solution-tag">Agencies & SaaS Startups</span>
+      </div>
+      <div class="solution-card fade-in">
+        <h3>AI Blog Engine</h3>
+        <p>Local LLM content generation + AI images + SEO optimization + one-click WordPress auto-publish.</p>
+        <span class="solution-tag">Content & Affiliate</span>
+      </div>
+      <div class="solution-card fade-in">
+        <h3>AI Image Platform</h3>
+        <p>Self-hosted text-to-image with credit billing, admin panel, and NSFW filtering. Zero per-image API cost.</p>
+        <span class="solution-tag">Creative Agencies</span>
+      </div>
+      <div class="solution-card fade-in">
+        <h3>RWA Tokenization Kit</h3>
+        <p>Smart contracts + frontend for tokenizing any real-world asset on EVM chains with fractional ownership.</p>
+        <span class="solution-tag">Web3 & Asset Management</span>
+      </div>
+      <div class="solution-card fade-in">
+        <h3>RAG Chatbot</h3>
+        <p>Document-grounded AI chatbot deployable on WhatsApp, Telegram, or web. Accurate, hallucination-resistant responses.</p>
+        <span class="solution-tag">Support & Knowledge</span>
+      </div>
+      <div class="solution-card fade-in">
+        <h3>Trading Bot Framework</h3>
+        <p>Automated trading with configurable multi-factor strategies on MetaTrader 5. Backtesting included.</p>
+        <span class="solution-tag">Prop Trading & Individuals</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left fade-in">
+        <h2>Let's Build Together</h2>
+        <p>Whether you are a startup founder with a napkin sketch or a CTO planning a platform migration, the first step is a conversation to understand what you are building and where you want to go.</p>
+        <p class="closing">No pitch decks. No sales calls. Just a technical conversation between architects.</p>
+      </div>
+      <div class="fade-in">
+        <ul class="contact-info">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Aana Solutions<br>3B, Sai Mangal Avenue, Phase 2<br>Thaiyur, Kelambakkam, Chennai - 603103</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+917200471038">+91 72004 71038</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contact@aanasolutions.net">contact@aanasolutions.net</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <a href="https://www.linkedin.com/in/arunkumar-kubendran/" target="_blank" rel="noopener">LinkedIn Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    &copy; 2025 Aana Solutions. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+// Close mobile nav on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Service card accordion
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    // Don't toggle if clicking inside sub-service
+    if (e.target.closest('.service-details')) return;
+
+    const wasActive = this.classList.contains('active');
+    // Close all cards
+    document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+    // Toggle clicked card
+    if (!wasActive) {
+      this.classList.add('active');
+      // Scroll card into view
+      setTimeout(() => {
+        this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  });
+});
+
+// Sub-service toggle
+function toggleSub(header) {
+  const subService = header.parentElement;
+  const wasOpen = subService.classList.contains('open');
+  // Close siblings
+  subService.parentElement.querySelectorAll('.sub-service').forEach(s => s.classList.remove('open'));
+  if (!wasOpen) subService.classList.add('open');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 100;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) {
+      link.classList.toggle('active', scrollY >= top && scrollY < top + height);
+    }
+  });
+});
+</script>
+
+</body>
+</html>

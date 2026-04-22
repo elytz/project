@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Aana Solutions</title>
+<meta name="description" content="Portfolio of Arunkumar Kubendran — Software & Blockchain Solution Architect with 20+ years of experience across full-stack, blockchain, AI, and cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8f9fa;
+  --bg-card: #ffffff;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-bg: #eff6ff;
+  --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-w: 1200px;
+  --nav-h: 72px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; position: relative; display: inline-block; }
+.section-title::after {
+  content: ''; position: absolute; bottom: -8px; left: 0; width: 48px; height: 3px;
+  background: var(--accent-gradient); border-radius: 2px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h); transition: box-shadow 0.3s;
+}
+.navbar.scrolled { box-shadow: var(--shadow-md); }
+.navbar .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; color: var(--text); }
+.nav-brand img { height: 64px; width: auto; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; position: relative; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.2s; }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.nav-toggle svg { width: 24px; height: 24px; stroke: var(--text); }
+
+/* ===== HERO ===== */
+.portfolio-hero {
+  padding: calc(var(--nav-h) + 64px) 0 64px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 50%, #f5f0ff 100%);
+  position: relative; overflow: hidden;
+}
+.portfolio-hero::before {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+}
+.portfolio-hero .container { position: relative; z-index: 1; }
+.hero-top { display: flex; align-items: center; gap: 32px; margin-bottom: 24px; }
+.hero-info h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; }
+.hero-info h1 span { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-info .title { font-size: 1.1rem; font-weight: 500; color: var(--accent); margin-bottom: 8px; }
+.hero-info .contact-line { font-size: 0.9rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 16px; }
+.hero-info .contact-line a { color: var(--text-muted); transition: color 0.2s; }
+.hero-info .contact-line a:hover { color: var(--accent); }
+.hero-about { font-size: 1.02rem; color: var(--text-muted); line-height: 1.8; max-width: 900px; }
+.hero-actions { margin-top: 28px; display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-gradient); color: #fff; padding: 12px 28px;
+  border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,99,235,0.35); color: #fff; }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--bg-card); color: var(--accent); padding: 12px 28px;
+  border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid var(--accent); transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--accent-bg); }
+.btn-secondary svg, .btn-primary svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* ===== EDUCATION ===== */
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.edu-card {
+  padding: 24px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); transition: all 0.3s;
+}
+.edu-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.edu-year { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.edu-degree { font-size: 1.05rem; font-weight: 600; }
+
+/* ===== CAREER TIMELINE ===== */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute; top: 8px; left: 7px; bottom: 8px; width: 2px;
+  background: var(--border);
+}
+.timeline-item { position: relative; padding-bottom: 32px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -32px; top: 6px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  z-index: 1;
+}
+.timeline-item:first-child .timeline-dot { background: var(--accent); }
+.timeline-year { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.timeline-role { font-size: 1.05rem; font-weight: 600; margin-bottom: 2px; }
+.timeline-org { font-size: 0.9rem; color: var(--text-muted); }
+
+/* ===== PROJECTS ===== */
+.category-title {
+  font-size: 1.3rem; font-weight: 700; margin: 48px 0 24px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 12px;
+}
+.category-title:first-of-type { margin-top: 0; }
+.category-icon {
+  width: 40px; height: 40px; min-width: 40px; border-radius: var(--radius-sm);
+  background: var(--accent-bg); display: flex; align-items: center; justify-content: center;
+}
+.category-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+.project-card {
+  padding: 24px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-card); transition: all 0.3s;
+}
+.project-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.project-card h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.project-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;
+  background: var(--accent-bg); color: var(--accent); font-weight: 500;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #12121e; color: rgba(255,255,255,0.4); text-align: center;
+  padding: 24px; font-size: 0.85rem;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; flex-direction: column; gap: 0;
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: #fff; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-bottom: 1px solid var(--border); }
+  .nav-links a { display: block; padding: 16px 24px; font-size: 1rem; }
+  .nav-links a::after { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero-info h1 { font-size: 1.8rem; }
+  .hero-info .contact-line { flex-direction: column; gap: 6px; }
+
+  .section { padding: 56px 0; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <img src="logo.png" alt="Aana Solutions">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="portfolio-hero">
+  <div class="container">
+    <div class="hero-top">
+      <div class="hero-info">
+        <h1>Arunkumar <span>Kubendran</span></h1>
+        <div class="title">Software & Blockchain Solution Architect</div>
+        <div class="contact-line">
+          <a href="mailto:arunkumarkubendran@gmail.com">arunkumarkubendran@gmail.com</a>
+          <a href="tel:+917200471038">+91 72004 71038</a>
+          <a href="https://www.linkedin.com/in/arunkumar-kubendran/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <p class="hero-about fade-in">Software architect with 20+ years of experience building production-ready systems across full-stack, blockchain, AI, and cloud. I help startups go from idea to launch — designing scalable architectures, building high-performance backends, and keeping infrastructure costs lean. My work spans fintech, healthcare, SaaS, and Web3 — always with a bias toward simplicity, fast execution, and systems that are easy to scale and maintain. I also run a training platform where I mentor developers in full-stack development and system design with real-world, hands-on projects.</p>
+    <div class="hero-actions fade-in">
+      <a href="portfolio.pdf" download class="btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </a>
+      <a href="index.html#contact" class="btn-secondary">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Get in Touch
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section class="section" id="education">
+  <div class="container">
+    <h2 class="section-title fade-in">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="edu-year">2003 – 2006</div>
+        <div class="edu-degree">B.Sc. Computer Science</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-year">2006 – 2009</div>
+        <div class="edu-degree">MCA — Master of Computer Application</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREER ===== -->
+<section class="section section-alt" id="career">
+  <div class="container">
+    <h2 class="section-title fade-in">Career</h2>
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2021 – Present</div>
+        <div class="timeline-role">Software / Blockchain Solution Architect</div>
+        <div class="timeline-org">Independent (Freelancer)</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2019 – 2021</div>
+        <div class="timeline-role">Lead Software Engineer</div>
+        <div class="timeline-org">Intelligent Private Ltd</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2015 – 2019</div>
+        <div class="timeline-role">Lead Software Engineer</div>
+        <div class="timeline-org">TNQ Technologies</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2011 – 2015</div>
+        <div class="timeline-role">CTO</div>
+        <div class="timeline-org">Venpep Solutions</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2010 – 2011</div>
+        <div class="timeline-role">Product Manager</div>
+        <div class="timeline-org">Mindmade Technologies</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2007 – 2010</div>
+        <div class="timeline-role">Software Engineer</div>
+        <div class="timeline-org">Eighthills Private Ltd</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2005 – 2008</div>
+        <div class="timeline-role">Java Trainer</div>
+        <div class="timeline-org">CSC Computer Education</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section" id="projects">
+  <div class="container">
+    <h2 class="section-title fade-in">Projects</h2>
+
+    <!-- Blockchain -->
+    <div class="category-title fade-in">
+      <span class="category-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="6" height="6" rx="1"/><rect x="9" y="4" width="6" height="6" rx="1"/><rect x="17" y="4" width="6" height="6" rx="1"/><rect x="5" y="14" width="6" height="6" rx="1"/><rect x="13" y="14" width="6" height="6" rx="1"/><line x1="4" y1="10" x2="8" y2="14"/><line x1="12" y1="10" x2="8" y2="14"/><line x1="12" y1="10" x2="16" y2="14"/><line x1="20" y1="10" x2="16" y2="14"/></svg></span>
+      Blockchain
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <h4>Tokenize Film Asset — Story Protocol</h4>
+        <p>Architected a Real World Asset (RWA) tokenization platform for creative assets including music, images, films, and songs. Built on Story Protocol blockchain, enabling creators to tokenize intellectual property and manage ownership, licensing, and royalties on-chain.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Story Protocol</span><span class="tech-tag">Solidity</span><span class="tech-tag">Smart Contracts</span><span class="tech-tag">RWA Tokenization</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Cube — Short URL + Token Rewards</h4>
+        <p>Designed and developed an end-to-end reward system that incentivizes short URL usage with CUBE token on the TRON ecosystem. Built the full stack — smart contract for token distribution, frontend for user interaction, and backend for URL management and analytics.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">TRON</span><span class="tech-tag">Solidity</span><span class="tech-tag">Smart Contracts</span><span class="tech-tag">React</span><span class="tech-tag">Node.js</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>PIF — Staking Platform</h4>
+        <p>Built a staking application on the Ethereum ecosystem, allowing users to stake tokens and earn yield. Designed the smart contract architecture for secure staking mechanics and reward distribution.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Ethereum</span><span class="tech-tag">Solidity</span><span class="tech-tag">Smart Contracts</span><span class="tech-tag">Web3.js</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Stack Development -->
+    <div class="category-title fade-in">
+      <span class="category-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      Full Stack Development
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <h4>Elytz CRM — Multi-Tenant SaaS Platform</h4>
+        <p>Architected and built a full-featured multi-tenant SaaS CRM platform from scratch — pure PHP 8.1+, MySQL, and a vanilla JavaScript SPA frontend. Features a complete CRM suite (leads, contacts, companies, deals, Kanban pipeline), multi-channel messaging with campaign management, and a workflow automation engine. Designed with row-level tenant isolation, JWT auth, RBAC, white-label branding, reseller module, and 40+ REST API endpoints.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP 8.1+</span><span class="tech-tag">MySQL</span><span class="tech-tag">Vanilla JS SPA</span><span class="tech-tag">Bootstrap 5</span><span class="tech-tag">JWT</span><span class="tech-tag">REST API</span><span class="tech-tag">Swagger</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Aana Blog Engine — AI-Powered Content Generation</h4>
+        <p>Architected an AI blog generation platform that automates content creation using local LLMs (Ollama) and AI image generation (ComfyUI/FLUX), with one-click publishing to WordPress and WooCommerce. Designed an asynchronous job queue system with database-level locking for reliable concurrent processing. Includes credit-based billing and a custom WordPress plugin.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP 8.0+</span><span class="tech-tag">MySQL</span><span class="tech-tag">Ollama</span><span class="tech-tag">ComfyUI</span><span class="tech-tag">WordPress REST API</span><span class="tech-tag">Job Queue</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Aana Text2Image — Self-Hosted AI Image Platform</h4>
+        <p>Built a production-ready, self-hosted text-to-image platform with ComfyUI as the AI backend — no per-image API costs. Decoupled architecture with background worker queue on a separate GPU machine. Features credit-based monetization, admin panel, NSFW filtering, and rate limiting. Available as a commercial product on Gumroad.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">PHP 8.1+</span><span class="tech-tag">MySQL</span><span class="tech-tag">ComfyUI</span><span class="tech-tag">Background Workers</span><span class="tech-tag">UPI Payments</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Robin — AI-Powered Blackbox Testing Platform</h4>
+        <p>Architected a B2B orchestration-based blackbox testing platform capable of testing any software at any scale and module level. Supports smart data projection, auto-generated test cases, and AI agents with MCP. Includes module proxying for cases where clients cannot share internals.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Camunda</span><span class="tech-tag">n8n</span><span class="tech-tag">AI Agents</span><span class="tech-tag">MCP</span><span class="tech-tag">LangChain</span><span class="tech-tag">Python</span><span class="tech-tag">Node.js</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Patient App — WhatsApp Healthcare Bot</h4>
+        <p>Designed a healthcare communication platform that reduces unnecessary hospital visits. A medical coordinator bridges patient-doctor conversations via WhatsApp, handling routine queries. Doctors review conversations and intervene only when clinical attention is needed.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">WhatsApp Business API</span><span class="tech-tag">Node.js</span><span class="tech-tag">WebApp</span><span class="tech-tag">Real-time Messaging</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Wallex — Cross-Border Money Transfer</h4>
+        <p>Contributed to a cross-border money transfer platform, designing and developing partner-facing APIs that enable third-party platforms to offer Wallex's transfer services under their own brand.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">REST API</span><span class="tech-tag">Node.js</span><span class="tech-tag">Fintech</span><span class="tech-tag">Partner Integration</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>A2D — Sports Betting Platform</h4>
+        <p>Developed a React-based sports betting application with a back-office management system. Designed and built a custom internal crypto wallet system — each user gets a centralized wallet for funding, betting, and withdrawals.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Crypto Wallet</span><span class="tech-tag">REST API</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Trend Center — Social Media Aggregator</h4>
+        <p>Built a trend aggregation dashboard that collects trending data from social media platforms and news sites. Users configure categories and the dashboard surfaces only relevant trends.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Web Scraping</span><span class="tech-tag">REST API</span><span class="tech-tag">Dashboard</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Petorable — Pet Social Network</h4>
+        <p>Architected an Instagram-style social platform focused on pet owners. Users can post images, text, and video content, as well as sell services, products, and pets. Designed the system architecture and led backend development.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Node.js</span><span class="tech-tag">REST API</span><span class="tech-tag">Media Storage</span><span class="tech-tag">Social Platform</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Trading Bot — Automated Gold Trading</h4>
+        <p>Built a Python-based automated trading bot that trades XAUUSD (Gold) via MetaTrader 5. Implements a multi-factor strategy that yields approximately 10% monthly returns over the long term.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span><span class="tech-tag">MetaTrader 5</span><span class="tech-tag">Algorithmic Trading</span><span class="tech-tag">Technical Analysis</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Telegram / WhatsApp Generative AI Bot</h4>
+        <p>Built a Generative AI chatbot using LangChain with a RAG architecture. Documents are embedded into a vector database, and the bot retrieves relevant context to generate accurate, grounded responses.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">LangChain</span><span class="tech-tag">Vector DB</span><span class="tech-tag">RAG</span><span class="tech-tag">Generative AI</span><span class="tech-tag">Telegram API</span><span class="tech-tag">WhatsApp API</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Telegram / WhatsApp Conversational Bot — Telecom</h4>
+        <p>Developed a conversational bot for a telecom service provider handling both inbound and outbound support. The bot follows a pre-defined conversation flow for recording and resolving support queries.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Telegram API</span><span class="tech-tag">WhatsApp API</span><span class="tech-tag">Node.js</span><span class="tech-tag">Conversational Flow</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Voxeo — Voice Auto Telecaller</h4>
+        <p>Built a voice-based automated telecalling system — an early implementation of what is now common in gas booking confirmations and customer care support.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Voxeo</span><span class="tech-tag">VoiceXML</span><span class="tech-tag">IVR</span><span class="tech-tag">Telephony</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Audio Share Stream — WebRTC Radio (POC)</h4>
+        <p>Developed a proof-of-concept platform using WebRTC to stream audio in real-time via channels. Designed for podcast social networking — subscribers listen to paid content and followers can join along for free.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">WebRTC</span><span class="tech-tag">Node.js</span><span class="tech-tag">Real-time Streaming</span><span class="tech-tag">Audio</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Kannel SMS Gateway — SMS Auto Bot</h4>
+        <p>Built an SMS-based automated bot using the Kannel SMS gateway. Similar to the systems still in use by TRAI for mobile number portability and operator changes.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Kannel</span><span class="tech-tag">SMS Gateway</span><span class="tech-tag">Telephony</span><span class="tech-tag">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile App -->
+    <div class="category-title fade-in">
+      <span class="category-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></span>
+      Mobile App
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <h4>Wallex Back-Office — Internal Operations Mobile App</h4>
+        <p>Built an internal mobile application for the Wallex team to handle back-office operations on the go. Enabled staff to manage cross-border money transfer workflows, approvals, and partner support tasks directly from mobile.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Mobile Development</span><span class="tech-tag">REST API</span><span class="tech-tag">Fintech</span><span class="tech-tag">Internal Tooling</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>OTT Platform — Web-to-Mobile App Conversion</h4>
+        <p>Converted an existing web-based OTT streaming platform into a mobile app using a WebView-based architecture. Seamless viewing experience while maintaining a single codebase for content delivery.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Mobile Development</span><span class="tech-tag">WebView</span><span class="tech-tag">OTT</span><span class="tech-tag">Streaming</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <h4>Singapore Tour Attraction App — Mobile Booking</h4>
+        <p>Developed a mobile application for a Singapore tour attraction where users browse and select tour packages. Operators book tickets and print receipts on-the-spot via an integrated pocket printer.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Mobile Development</span><span class="tech-tag">Bluetooth Printing</span><span class="tech-tag">Booking System</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    &copy; 2025 Aana Solutions. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Mobile nav
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

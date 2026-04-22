@@ -1,0 +1,29 @@
+Options -Indexes
+Options -MultiViews
+
+# Deny direct access to sensitive config files
+<FilesMatch "^(\.env|\.env\..*|composer\.(json|lock)|\.htaccess|\.gitignore|README\.md|smoke-check\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Deny entire directories that should never be served over HTTP
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(lib|workers|scripts|vendor|docs|storage)/ - [F,L]
+</IfModule>
+
+# Service worker must declare wider scope so it can control /app/*
+<IfModule mod_headers.c>
+    <Files "service-worker.js">
+        Header set Service-Worker-Allowed "/"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </Files>
+
+    # Long-cache static assets
+    <FilesMatch "\.(png|jpg|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
+
+# Default index lookup — let Apache find index.html or index.php automatically
+DirectoryIndex index.html index.php

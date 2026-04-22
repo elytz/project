@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Guidelines — Aana Network</title>
+<meta name="description" content="The rules our AI moderator enforces in the Aana Network community.">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --text: #1a1a2e; --text-muted: #6b7280; --accent: #2563eb;
+  --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+  --border: #e5e7eb;
+  --radius: 12px; --radius-sm: 8px; --nav-h: 72px;
+}
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { font-family: 'Inter', ui-sans-serif, system-ui; color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; background: #fff; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+}
+.navbar .container {
+  max-width: 1200px;
+  display: flex; align-items: center; justify-content: space-between; height: 100%;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.nav-brand img { height: 48px; width: auto; }
+.nav-actions { display: flex; align-items: center; gap: 18px; }
+.nav-login {
+  font-size: 0.9rem; font-weight: 500; color: #374151;
+  text-decoration: none;
+}
+.nav-login:hover { color: var(--accent); }
+.nav-join {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-gradient); color: #fff; padding: 10px 22px;
+  border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+  box-shadow: 0 2px 12px rgba(37,99,235,0.25);
+}
+
+.page { padding: calc(var(--nav-h) + 56px) 0 96px; }
+.page-header { text-align: center; margin-bottom: 48px; }
+.page-header h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+.page-header .lead { color: var(--text-muted); font-size: 1.05rem; }
+
+.rule {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.rule:first-of-type { border-top: none; }
+.rule-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.rule-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent-gradient); color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rule-name { font-size: 1.05rem; font-weight: 600; }
+.rule-severity {
+  margin-left: auto;
+  font-size: 0.75rem; padding: 2px 10px; border-radius: 20px; font-weight: 600;
+}
+.rule-severity.hard { background: #fee2e2; color: #991b1b; }
+.rule-severity.soft { background: #fef3c7; color: #92400e; }
+.rule-desc { margin-left: 52px; color: var(--text-muted); font-size: 0.95rem; }
+
+.callout {
+  margin: 48px 0; padding: 24px 28px;
+  background: linear-gradient(135deg, #eff6ff, #f5f0ff);
+  border-radius: 16px; border: 1px solid #dbeafe;
+}
+.callout h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.callout p { color: var(--text-muted); font-size: 0.95rem; }
+
+.footer {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: rgba(255,255,255,0.5); text-align: center;
+  padding: 32px 24px; font-size: 0.85rem;
+}
+.footer a { color: rgba(255,255,255,0.85); }
+
+@media (max-width: 640px) {
+  .page { padding: calc(var(--nav-h) + 32px) 0 64px; }
+  .page-header h1 { font-size: 1.8rem; }
+  .rule-desc { margin-left: 0; margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-brand">
+      <img src="/logo.png" alt="Aana Network">
+    </a>
+    <div class="nav-actions">
+      <a href="/app/login.php" class="nav-login">Log in</a>
+      <a href="/app/signup.php" class="nav-join">Join Free</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page">
+  <div class="container">
+    <div class="page-header">
+      <h1>Community Guidelines</h1>
+      <p class="lead">These are the rules our AI moderator enforces. They're simple and exist to keep the community useful.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">1</div>
+        <div class="rule-name">No hate speech or harassment</div>
+        <span class="rule-severity hard">Hard block</span>
+      </div>
+      <p class="rule-desc">No slurs, threats of violence, or harassment of any individual or group.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">2</div>
+        <div class="rule-name">No NSFW content</div>
+        <span class="rule-severity hard">Hard block</span>
+      </div>
+      <p class="rule-desc">No explicit sexual content, nudity, or NSFW imagery.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">3</div>
+        <div class="rule-name">No crypto scams or MLM</div>
+        <span class="rule-severity hard">Hard block</span>
+      </div>
+      <p class="rule-desc">No crypto pump-and-dump, get-rich-quick schemes, or multi-level marketing recruitment.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">4</div>
+        <div class="rule-name">No spam or duplicates</div>
+        <span class="rule-severity soft">Soft flag</span>
+      </div>
+      <p class="rule-desc">Do not post the same or near-identical message more than once within 24 hours.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">5</div>
+        <div class="rule-name">No hard-selling</div>
+        <span class="rule-severity soft">Soft flag</span>
+      </div>
+      <p class="rule-desc">Maximum one promotional post per week per user. Repeated promotion of the same product/service will be flagged.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">6</div>
+        <div class="rule-name">No politics or religion</div>
+        <span class="rule-severity soft">Soft flag</span>
+      </div>
+      <p class="rule-desc">No political, religious, or otherwise unrelated debates or forwards.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">7</div>
+        <div class="rule-name">No sharing personal data of others</div>
+        <span class="rule-severity hard">Hard block</span>
+      </div>
+      <p class="rule-desc">Do not share phone numbers, addresses, or other personal data of people who haven't consented.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">8</div>
+        <div class="rule-name">No impersonation</div>
+        <span class="rule-severity hard">Hard block</span>
+      </div>
+      <p class="rule-desc">No impersonation of other members, businesses, or public figures.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">9</div>
+        <div class="rule-name">Use a valid tag</div>
+        <span class="rule-severity soft">Soft flag</span>
+      </div>
+      <p class="rule-desc">Every post must start with one of: <code>[NEED]</code>, <code>[OFFER]</code>, <code>[INTRO]</code>, <code>[WIN]</code>, <code>[ASK]</code>.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-header">
+        <div class="rule-num">10</div>
+        <div class="rule-name">English only</div>
+        <span class="rule-severity soft">Soft flag</span>
+      </div>
+      <p class="rule-desc">Community language is English so that everyone across the globe can participate.</p>
+    </div>
+
+    <div class="callout" style="background: linear-gradient(135deg, #eff6ff, #f5f0ff); border-color: #c7d2fe;">
+      <h2>The five tags — when to use which</h2>
+      <p style="margin-bottom: 16px;">Every post starts with a tag so the rest of the community can scan the feed in seconds. Here's how to pick the right one.</p>
+
+      <div style="display: grid; gap: 12px;">
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px;">
+          <div style="font-weight: 700; color: #2563eb; letter-spacing: 0.04em;">[NEED]</div>
+          <p style="margin: 6px 0; font-size: 0.95rem;">You want something <strong>tangible</strong> — a client, a hire, an intro, a service, a co-founder.</p>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: #6b7280;"><em>e.g. "Looking for a Flutter dev for a 2-week sprint. Budget: ₹1.5L."</em></p>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px;">
+          <div style="font-weight: 700; color: #059669; letter-spacing: 0.04em;">[OFFER]</div>
+          <p style="margin: 6px 0; font-size: 0.95rem;">You can <strong>do</strong> something for the community — a skill, a service, a free slot.</p>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: #6b7280;"><em>e.g. "Offering free 30-min CTO calls this week for early-stage founders."</em></p>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px;">
+          <div style="font-weight: 700; color: #7c3aed; letter-spacing: 0.04em;">[INTRO]</div>
+          <p style="margin: 6px 0; font-size: 0.95rem;">Introduce yourself — who you are, what you're working on, what you can help with, what you need.</p>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: #6b7280;"><em>e.g. "Hi, I'm Priya from Bangalore, building a B2B SaaS for retail. Happy to help with Postgres / Stripe. Looking for a design co-founder."</em></p>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px;">
+          <div style="font-weight: 700; color: #d97706; letter-spacing: 0.04em;">[WIN]</div>
+          <p style="margin: 6px 0; font-size: 0.95rem;">Celebrate a real milestone — a launch, a deal, a raise, a first customer. Keep it to <strong>actual wins</strong>, not daily motivation posts.</p>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: #6b7280;"><em>e.g. "Just shipped v1 🚀 link in bio." &nbsp;·&nbsp; "Closed my first 6-figure client today, thanks to an intro from this group 🙏"</em></p>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px;">
+          <div style="font-weight: 700; color: #4f46e5; letter-spacing: 0.04em;">[ASK]</div>
+          <p style="margin: 6px 0; font-size: 0.95rem;">You want <strong>advice, opinions, or experience</strong> from the community — not a hire or a service.</p>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: #6b7280;"><em>e.g. "How are you handling GDPR as an Indian company selling to EU customers?" &nbsp;·&nbsp; "Anyone tried Cursor vs Claude Code for daily dev? What stuck?"</em></p>
+        </div>
+      </div>
+
+      <p style="margin-top: 16px; font-size: 0.88rem; color: #6b7280;">
+        Rule of thumb: <strong>[NEED]</strong> is transactional (hire / buy / contract). <strong>[ASK]</strong> is conversational (what would you do?). If unsure, pick <strong>[ASK]</strong>.
+      </p>
+    </div>
+
+    <div class="callout">
+      <h2>How moderation works</h2>
+      <p>When you post, our AI moderator checks your message against the rules above within a few seconds. If it's clean, it's broadcast to the group. If it breaks a rule, we'll show you why — and you can revise and try again, or request a human review.</p>
+    </div>
+
+    <div class="callout" style="background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #fcd34d;">
+      <h2>What Aana Network is not</h2>
+      <p><strong>Aana Network is a text-only networking platform.</strong> We connect people. We don't hold money, mediate payment disputes, verify contracts, or settle disagreements between members. If a connection you made here leads to a deal, a project, a hire — those are yours to manage. Do your due diligence, write your own agreements, and resolve disputes directly with the other party.</p>
+      <p>We don't support image, audio, video, or file attachments. Posts and DMs are text only. If you need to share media, use a different channel (email, cloud storage) that both of you trust.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>&copy; 2025 Aana Network. Operated by <a href="https://aanasolutions.net" target="_blank" rel="noopener">Aana Solutions</a>.
+  &middot; <a href="/privacy.html">Privacy</a>
+  &middot; <a href="/terms.html">Terms</a>
+  &middot; <a href="/donate.html">Donate</a></div>
+</footer>
+
+<script src="/assets/tawk.js" defer></script>
+</body>
+</html>

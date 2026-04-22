@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Aana Network</title>
+<meta name="description" content="Donate to Aana Network via UPI, USDT, or Gumroad. No transaction fees — you pay direct.">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+      colors: { brand: { DEFAULT: '#2563eb', purple: '#7c3aed', bg: '#eff6ff' } },
+      backgroundImage: { 'brand-gradient': 'linear-gradient(135deg, #2563eb, #7c3aed)' },
+    }},
+  };
+</script>
+<style>
+  body { font-family: 'Inter', ui-sans-serif, system-ui; color: #1a1a2e; -webkit-font-smoothing: antialiased; }
+  .btn-brand {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; border-radius: 9999px; padding: 12px 28px;
+    font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.25);
+  }
+  .btn-brand:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.35); }
+  .field-input {
+    width: 100%; padding: 10px 14px; border: 1px solid #e5e7eb;
+    border-radius: 8px; font-size: 0.95rem; background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+</style>
+<script src="/assets/app.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-white">
+
+<nav class="w-full border-b border-gray-200 bg-white/90 backdrop-blur sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3">
+      <img src="/logo.png" alt="Aana Network" class="h-10 w-auto">
+    </a>
+    <div class="flex items-center gap-4">
+      <a href="/app/login.php" class="text-sm font-medium text-gray-700 hover:text-brand">Log in</a>
+      <a href="/app/signup.php" class="btn-brand text-sm py-2 px-5">Join Free</a>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-1" x-data="donatePage()" x-init="init()">
+  <!-- Hero -->
+  <section class="pt-20 pb-10 px-4 text-center bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Donate to Aana Network</h1>
+      <p class="mt-4 text-lg text-gray-600 leading-relaxed">
+        Aana Network is free to join. If it's helped you find a client, a collaborator, or a conversation —
+        a small donation keeps the servers and the AI moderator running.
+      </p>
+      <p class="mt-3 text-sm text-gray-500">
+        No gateway. No fees. You pay directly — the whole amount lands with us.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tabs + panels -->
+  <section class="px-4 py-10">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex justify-center gap-2 mb-8 flex-wrap">
+        <template x-for="t in tabs" :key="t.id">
+          <button @click="active = t.id"
+                  class="px-4 py-2 rounded-full text-sm font-medium border transition"
+                  :class="active === t.id ? 'bg-brand text-white border-brand' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'"
+                  x-show="t.available"
+                  x-text="t.label"></button>
+        </template>
+      </div>
+
+      <template x-if="loading">
+        <div class="text-center py-12 text-gray-400">Loading…</div>
+      </template>
+
+      <!-- UPI panel -->
+      <div x-show="!loading && active === 'upi' && cfg.upi.enabled"
+           class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm text-center">
+        <h2 class="text-xl font-bold">UPI (India)</h2>
+        <p class="mt-1 text-sm text-gray-600">Scan the QR with any UPI app — GPay, PhonePe, Paytm, BHIM.</p>
+        <div class="my-6 flex justify-center">
+          <img :src="cfg.upi.qr" alt="UPI QR" class="w-60 h-60 border border-gray-200 rounded-xl">
+        </div>
+        <div class="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-2 font-mono text-sm">
+          <span x-text="cfg.upi.id"></span>
+          <button @click="copy(cfg.upi.id)" class="text-brand hover:underline text-xs ml-2" x-text="copied === cfg.upi.id ? 'Copied' : 'Copy'"></button>
+        </div>
+      </div>
+      <div x-show="!loading && active === 'upi' && !cfg.upi.enabled" class="text-center text-gray-500 py-10">
+        UPI donations are not set up yet.
+      </div>
+
+      <!-- USDT panel -->
+      <div x-show="!loading && active === 'usdt' && cfg.usdt.enabled"
+           class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-center">USDT (Crypto)</h2>
+        <p class="mt-1 text-sm text-gray-600 text-center">Pick the network your exchange / wallet uses.</p>
+        <div class="mt-2 text-center">
+          <span class="inline-block bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-1 rounded-full">
+            ⚠️ Sending on the wrong network will result in permanent loss.
+          </span>
+        </div>
+
+        <div class="mt-6 flex gap-2 flex-wrap justify-center">
+          <template x-for="n in cfg.usdt.networks" :key="n.slug">
+            <button @click="selectedNetwork = n.slug"
+                    class="px-3 py-1.5 rounded-full text-xs font-medium border"
+                    :class="selectedNetwork === n.slug ? 'bg-brand text-white border-brand' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'"
+                    x-text="n.label"></button>
+          </template>
+        </div>
+
+        <template x-for="n in cfg.usdt.networks" :key="n.slug">
+          <div x-show="selectedNetwork === n.slug" class="mt-6 text-center">
+            <div class="flex justify-center">
+              <img :src="n.qr" :alt="n.label + ' QR'" class="w-60 h-60 border border-gray-200 rounded-xl">
+            </div>
+            <div class="mt-4 text-xs text-gray-500" x-text="n.label + ' wallet:'"></div>
+            <div class="mt-1 inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 font-mono text-xs break-all max-w-full">
+              <span x-text="n.address"></span>
+              <button @click="copy(n.address)" class="text-brand hover:underline text-xs ml-2 flex-shrink-0" x-text="copied === n.address ? 'Copied' : 'Copy'"></button>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div x-show="!loading && active === 'usdt' && !cfg.usdt.enabled" class="text-center text-gray-500 py-10">
+        Crypto donations are not set up yet.
+      </div>
+
+      <!-- Gumroad panel -->
+      <div x-show="!loading && active === 'gumroad' && cfg.gumroad.enabled"
+           class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm text-center">
+        <h2 class="text-xl font-bold">Card / International (Gumroad)</h2>
+        <p class="mt-2 text-sm text-gray-600">Prefer credit card or PayPal? Donate via Gumroad.</p>
+        <a :href="cfg.gumroad.url" target="_blank" rel="noopener" class="btn-brand mt-6 inline-flex">Open Gumroad →</a>
+      </div>
+      <div x-show="!loading && active === 'gumroad' && !cfg.gumroad.enabled" class="text-center text-gray-500 py-10">
+        Gumroad option is not set up yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- Acknowledgement -->
+  <section x-show="!loading && anyEnabled" class="px-4 py-10 bg-gray-50 border-y border-gray-200">
+    <div class="max-w-xl mx-auto">
+      <h2 class="text-xl font-semibold text-center">Tell us about your donation</h2>
+      <p class="mt-2 text-sm text-gray-600 text-center">
+        Optional — helps us verify your contribution and add you to the thank-you wall.
+      </p>
+
+      <form class="mt-6 bg-white border border-gray-200 rounded-2xl p-6 space-y-4"
+            @submit.prevent="submitAck()">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-medium text-gray-600 block mb-1">Your name (or alias)</label>
+            <input type="text" x-model="ack.display_name" maxlength="80" class="field-input" placeholder="Anonymous">
+          </div>
+          <div>
+            <label class="text-xs font-medium text-gray-600 block mb-1">Amount</label>
+            <input type="text" x-model="ack.amount" maxlength="40" class="field-input" placeholder="e.g. ₹500 or 10 USDT">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-medium text-gray-600 block mb-1">Method</label>
+            <select x-model="ack.method" class="field-input">
+              <option value="">Select…</option>
+              <option value="upi"     x-show="cfg.upi.enabled">UPI</option>
+              <option value="usdt"    x-show="cfg.usdt.enabled">USDT</option>
+              <option value="gumroad" x-show="cfg.gumroad.enabled">Gumroad</option>
+            </select>
+          </div>
+          <div x-show="ack.method === 'usdt'">
+            <label class="text-xs font-medium text-gray-600 block mb-1">Network</label>
+            <select x-model="ack.network" class="field-input">
+              <option value="">Select…</option>
+              <template x-for="n in cfg.usdt.networks" :key="n.slug">
+                <option :value="n.slug" x-text="n.label"></option>
+              </template>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-medium text-gray-600 block mb-1">Transaction reference / hash</label>
+          <input type="text" x-model="ack.tx_ref" maxlength="200" class="field-input" placeholder="UPI ref, tx hash, Gumroad order #…">
+        </div>
+        <div>
+          <label class="text-xs font-medium text-gray-600 block mb-1">Short note (optional)</label>
+          <textarea x-model="ack.note" rows="2" maxlength="500" class="field-input"></textarea>
+        </div>
+        <div x-show="ackError" class="text-sm text-red-700" x-text="ackError"></div>
+        <div x-show="ackSent" class="text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
+          Thanks — we'll verify and add you to the wall.
+        </div>
+        <button type="submit" class="btn-brand w-full justify-center" :disabled="ackBusy || ackSent" x-text="ackBusy ? 'Sending…' : 'Submit acknowledgement'"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Thank-you wall -->
+  <section x-show="!loading && cfg.wall && cfg.wall.length > 0" class="px-4 py-12">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-xl font-semibold text-center mb-6">Thank you — recent donors</h2>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <template x-for="d in cfg.wall" :key="d.name + d.at">
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded-full px-3 py-1.5 text-sm">
+            <span class="text-brand">♥</span>
+            <span class="font-medium" x-text="d.name"></span>
+            <span class="text-xs text-gray-400" x-text="d.at"></span>
+          </span>
+        </template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-gray-900 text-gray-400 text-sm text-center py-8">
+  <div class="max-w-4xl mx-auto px-4 space-x-3">
+    <a href="/" class="hover:text-white">Home</a> ·
+    <a href="/privacy.html" class="hover:text-white">Privacy</a> ·
+    <a href="/terms.html" class="hover:text-white">Terms</a> ·
+    <a href="/guidelines.html" class="hover:text-white">Guidelines</a> ·
+    <a href="https://aanasolutions.net" target="_blank" rel="noopener" class="hover:text-white">Aana Solutions</a>
+  </div>
+  <p class="mt-3 text-gray-500">&copy; 2025 Aana Network.</p>
+</footer>
+
+<script>
+  function donatePage() {
+    return {
+      loading: true,
+      cfg: { upi: { enabled: false }, usdt: { enabled: false, networks: [] }, gumroad: { enabled: false }, wall: [] },
+      active: 'upi',
+      selectedNetwork: '',
+      copied: '',
+      ack: { display_name: '', amount: '', method: '', network: '', tx_ref: '', note: '' },
+      ackBusy: false, ackError: '', ackSent: false,
+
+      get tabs() {
+        return [
+          { id: 'upi',     label: 'UPI (India)',  available: this.cfg.upi.enabled },
+          { id: 'usdt',    label: 'USDT',         available: this.cfg.usdt.enabled },
+          { id: 'gumroad', label: 'Card / Intl',  available: this.cfg.gumroad.enabled },
+        ];
+      },
+      get anyEnabled() {
+        return this.cfg.upi.enabled || this.cfg.usdt.enabled || this.cfg.gumroad.enabled;
+      },
+
+      async init() {
+        try {
+          const res = await fetch('/app/api/donate.config.php');
+          const d = await res.json();
+          if (d.success) this.cfg = d;
+        } catch (e) { /* noop */ }
+        this.loading = false;
+        // Auto-pick first available tab + network
+        if (!this.cfg.upi.enabled && this.cfg.usdt.enabled) this.active = 'usdt';
+        else if (!this.cfg.upi.enabled && !this.cfg.usdt.enabled && this.cfg.gumroad.enabled) this.active = 'gumroad';
+        if (this.cfg.usdt.enabled && this.cfg.usdt.networks.length > 0) {
+          this.selectedNetwork = this.cfg.usdt.networks[0].slug;
+        }
+      },
+
+      async copy(txt) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          this.copied = txt;
+          setTimeout(() => { if (this.copied === txt) this.copied = ''; }, 1500);
+        } catch (e) { /* noop */ }
+      },
+
+      async submitAck() {
+        this.ackError = ''; this.ackSent = false;
+        if (!this.ack.method) { this.ackError = 'Pick a method.'; return; }
+        if (this.ack.method === 'usdt' && !this.ack.network) { this.ackError = 'Pick a network.'; return; }
+        this.ackBusy = true;
+        try {
+          const res = await fetch('/app/api/donation.acknowledge.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(this.ack),
+          });
+          const d = await res.json();
+          if (!res.ok || !d.success) throw new Error(d.error || 'Could not record acknowledgement.');
+          this.ackSent = true;
+        } catch (e) { this.ackError = e.message; }
+        finally { this.ackBusy = false; }
+      },
+    };
+  }
+</script>
+
+<script src="/assets/tawk.js" defer></script>
+</body>
+</html>
