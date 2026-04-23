@@ -118,46 +118,65 @@ window.Aana.mountInstallBanner = function () {
     if (dismissedAt && (Date.now() - dismissedAt) < 7 * 86400 * 1000) return;
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const banner = document.createElement('div');
-    banner.setAttribute('role', 'dialog');
-    banner.style.cssText = [
-      'position:fixed', 'left:0', 'right:0', 'bottom:0', 'z-index:60',
-      'background:#ffffff', 'border-top:1px solid #e5e7eb',
-      'box-shadow:0 -4px 20px rgba(0,0,0,0.08)',
-      'padding:12px 14px', 'display:flex', 'align-items:center', 'gap:10px',
-      'font-family:Inter,ui-sans-serif,system-ui'
-    ].join(';');
-    banner.innerHTML = [
-      '<img src="/logo.png" alt="" style="width:36px;height:36px;flex-shrink:0">',
-      '<div style="flex:1;min-width:0">',
-        '<div style="font-weight:600;font-size:14px;color:#1a1a2e">Pin Aana Network to your home screen</div>',
-        '<div style="font-size:12px;color:#6b7280;margin-top:2px">',
-          isIOS ? 'Tap Share, then "Add to Home Screen".' : 'Opens like a real app. One tap to launch.',
-        '</div>',
-      '</div>',
-      (isIOS ? '' :
-        '<button id="an-install-btn" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13px;">Install</button>'),
-      '<button id="an-install-close" aria-label="Dismiss" style="background:transparent;border:0;color:#9ca3af;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer">&times;</button>',
-    ].join('');
-    document.body.appendChild(banner);
 
-    const dismiss = () => {
-      localStorage.setItem('an_install_dismissed_at', String(Date.now()));
-      banner.remove();
-    };
-    banner.querySelector('#an-install-close').addEventListener('click', dismiss);
-    const btn = banner.querySelector('#an-install-btn');
-    if (btn) {
-      btn.addEventListener('click', async () => {
-        const ok = window.Aana.canInstall && window.Aana.canInstall()
-          ? await window.Aana.promptInstall()
-          : false;
-        if (ok) banner.remove();
-      });
-      // If the browser hasn't fired beforeinstallprompt yet, wait for it.
-      if (!(window.Aana.canInstall && window.Aana.canInstall())) {
-        window.addEventListener('an:install-available', () => { btn.disabled = false; });
+    const showBanner = () => {
+      if (document.getElementById('an-install-banner')) return;
+      const banner = document.createElement('div');
+      banner.id = 'an-install-banner';
+      banner.setAttribute('role', 'dialog');
+      banner.style.cssText = [
+        'position:fixed', 'left:0', 'right:0', 'bottom:0', 'z-index:60',
+        'background:#ffffff', 'border-top:1px solid #e5e7eb',
+        'box-shadow:0 -4px 20px rgba(0,0,0,0.08)',
+        'padding:12px 14px', 'display:flex', 'align-items:center', 'gap:10px',
+        'font-family:Inter,ui-sans-serif,system-ui'
+      ].join(';');
+      banner.innerHTML = [
+        '<img src="/justaah-200x200.png" alt="" style="width:40px;height:40px;flex-shrink:0;border-radius:8px">',
+        '<div style="flex:1;min-width:0">',
+          '<div style="font-weight:600;font-size:14px;color:#1a1a2e">Pin Aana Network to your home screen</div>',
+          '<div style="font-size:12px;color:#6b7280;margin-top:2px">',
+            isIOS ? 'Tap Share, then "Add to Home Screen".' : 'Opens like a real app. One tap to launch.',
+          '</div>',
+        '</div>',
+        (isIOS ? '' :
+          '<button id="an-install-btn" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer">Install</button>'),
+        '<button id="an-install-close" aria-label="Dismiss" style="background:transparent;border:0;color:#9ca3af;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer">&times;</button>',
+      ].join('');
+      document.body.appendChild(banner);
+
+      const dismiss = () => {
+        localStorage.setItem('an_install_dismissed_at', String(Date.now()));
+        banner.remove();
+      };
+      banner.querySelector('#an-install-close').addEventListener('click', dismiss);
+
+      const btn = banner.querySelector('#an-install-btn');
+      if (btn) {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            await window.Aana.promptInstall();
+          } finally {
+            // Always remove the banner after a prompt attempt — the deferred
+            // event is consumed either way, so clicking again would no-op.
+            dismiss();
+          }
+        });
       }
+    };
+
+    if (isIOS) {
+      // iOS Safari never fires beforeinstallprompt; just show instructions.
+      showBanner();
+    } else if (window.Aana.canInstall && window.Aana.canInstall()) {
+      // Chrome already fired the event before we got here.
+      showBanner();
+    } else {
+      // Wait until Chrome signals the site is installable. If it never fires
+      // (install criteria not met, already installed, etc.), the banner simply
+      // never appears — which is the correct UX.
+      window.addEventListener('an:install-available', showBanner, { once: true });
     }
   } catch (e) { /* never break the page for a banner */ }
 };
