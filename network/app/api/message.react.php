@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../lib/auth.php';
 require_once __DIR__ . '/../../lib/http.php';
 require_once __DIR__ . '/../../lib/pusher.php';
 require_once __DIR__ . '/../../lib/cache.php';
+require_once __DIR__ . '/../../lib/tag_matcher.php';
 
 use MongoDB\BSON\ObjectId;
 use MongoDB\BSON\UTCDateTime;
@@ -43,7 +44,8 @@ $list = $reactions[$emoji] ?? [];
 $userIdStr = (string)$user['_id'];
 $listStr = array_map('strval', is_array($list) ? $list : []);
 
-if (in_array($userIdStr, $listStr, true)) {
+$wasReacting = in_array($userIdStr, $listStr, true);
+if ($wasReacting) {
     // Toggle off
     $listStr = array_values(array_filter($listStr, fn($u) => $u !== $userIdStr));
 } else {
@@ -63,6 +65,17 @@ $messages->updateOne(
 
 // Cached feed slice contains embedded reaction counts — stale after this write.
 Cache::delete('feed:group:approved:v1');
+
+// Implicit personalization: when the user starts reacting (not toggling off),
+// nudge their tag affinity for each of the post's tags. Quietly fails if the
+// post has no tags yet.
+if (!$wasReacting && !empty($message['tags']) && is_array($message['tags'])) {
+    try {
+        TagMatcher::bumpAffinity($user['_id'], $message['tags']);
+    } catch (Throwable $e) {
+        error_log('[react] affinity bump failed: ' . $e->getMessage());
+    }
+}
 
 $count = count($listStr);
 Realtime::trigger('public-group', 'message:reacted', [

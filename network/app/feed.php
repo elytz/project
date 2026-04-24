@@ -266,9 +266,18 @@ $currentUserName = htmlspecialchars((string)($currentUser['name'] ?? 'Me'));
         await this.loadInitial();
         this.setupPusher();
         this.$nextTick(() => { this.scrollToBottom(false); this.autosize(); });
-        // Offer "Add to Home Screen" on mobile, once per week.
+        // Offer "Add to Home Screen" on mobile, once per week. If the install
+        // banner isn't shown (criteria not met, already installed, dismissed),
+        // fall through to the notifications pre-prompt so we don't stack both.
         if (window.Aana && window.Aana.mountInstallBanner) {
           setTimeout(() => window.Aana.mountInstallBanner(), 1200);
+        }
+        if (window.Aana && window.Aana.mountNotifyBanner) {
+          setTimeout(() => {
+            if (!document.getElementById('an-install-banner')) {
+              window.Aana.mountNotifyBanner();
+            }
+          }, 4000);
         }
       },
 

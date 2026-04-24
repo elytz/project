@@ -9,6 +9,7 @@ require_once __DIR__ . '/../../lib/mail.php';
 require_once __DIR__ . '/../../lib/turnstile.php';
 require_once __DIR__ . '/../../lib/http.php';
 require_once __DIR__ . '/../../lib/disposable_email.php';
+require_once __DIR__ . '/../../lib/tag_matcher.php';
 
 use MongoDB\BSON\UTCDateTime;
 
@@ -72,28 +73,33 @@ if ($users->findOne(['email' => $email])) {
 }
 
 $interests = array_values(array_filter(array_map('trim', explode(',', $interestsIn)), fn($s) => $s !== ''));
+// Canonical (vocab-mapped) tags drive the lead matcher. Fast literal pass —
+// captures most cases; the worker can later upgrade this with the LLM
+// canonicalizer if a user's interests don't map to anything literal.
+$interestsCanonical = TagMatcher::canonicalizeInterestsFast($interestsIn);
 
 $now = new UTCDateTime();
 $insert = $users->insertOne([
-    'email'          => $email,
-    'password_hash'  => Auth::hashPassword($password),
-    'name'           => $name,
-    'role'           => $role,
-    'location'       => ['country' => $country, 'city' => $city],
-    'what_you_do'    => $whatYouDo,
-    'what_i_solve'   => $whatISolve,
-    'what_i_expect'  => $whatIExpect,
-    'bio'            => null,
-    'avatar_url'     => null,
-    'linkedin'       => $linkedin !== '' ? $linkedin : null,
-    'interests'      => $interests,
-    'is_verified'    => false,
-    'is_admin'       => false,
-    'is_banned'      => false,
-    'token_version'  => 1,
-    'signup_ip'      => $ip,
-    'created_at'     => $now,
-    'last_active_at' => $now,
+    'email'                => $email,
+    'password_hash'        => Auth::hashPassword($password),
+    'name'                 => $name,
+    'role'                 => $role,
+    'location'             => ['country' => $country, 'city' => $city],
+    'what_you_do'          => $whatYouDo,
+    'what_i_solve'         => $whatISolve,
+    'what_i_expect'        => $whatIExpect,
+    'bio'                  => null,
+    'avatar_url'           => null,
+    'linkedin'             => $linkedin !== '' ? $linkedin : null,
+    'interests'            => $interests,
+    'interests_canonical'  => $interestsCanonical,
+    'is_verified'          => false,
+    'is_admin'             => false,
+    'is_banned'            => false,
+    'token_version'        => 1,
+    'signup_ip'            => $ip,
+    'created_at'           => $now,
+    'last_active_at'       => $now,
 ]);
 
 $userId = $insert->getInsertedId();

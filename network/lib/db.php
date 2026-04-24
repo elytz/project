@@ -58,6 +58,17 @@ final class Db
             ['key' => ['channel' => 1, 'created_at' => -1]],
             ['key' => ['user_id' => 1, 'created_at' => -1]],
             ['key' => ['status' => 1]],
+            // tag-based lead matcher: find approved posts by tag
+            ['key' => ['tags' => 1, 'created_at' => -1]],
+        ]);
+        self::collection('users')->createIndex(['interests_canonical' => 1]);
+        self::collection('tag_vocab')->createIndexes([
+            ['key' => ['slug' => 1], 'unique' => true],
+            ['key' => ['active' => 1, 'slug' => 1]],
+        ]);
+        self::collection('tag_suggestions')->createIndexes([
+            ['key' => ['slug' => 1], 'unique' => true],
+            ['key' => ['status' => 1, 'count' => -1]],
         ]);
         self::collection('pending_reviews')->createIndexes([
             ['key' => ['created_at' => 1]],

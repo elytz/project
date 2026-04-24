@@ -65,8 +65,12 @@ include __DIR__ . '/partials/nav_app.php';
             </span>
             <span class="text-xs text-gray-400" x-text="window.relTime(lead.matched_at)"></span>
             <span class="text-xs text-gray-400" x-show="!lead.viewed">· new</span>
-            <template x-if="lead.reason">
-              <span class="text-xs text-gray-500 ml-auto italic truncate max-w-full" x-text="lead.reason"></span>
+            <template x-if="lead.matched_tags && lead.matched_tags.length">
+              <div class="flex items-center gap-1 flex-wrap ml-auto">
+                <template x-for="t in lead.matched_tags" :key="t">
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" x-text="t"></span>
+                </template>
+              </div>
             </template>
           </div>
 

@@ -181,6 +181,76 @@ window.Aana.mountInstallBanner = function () {
   } catch (e) { /* never break the page for a banner */ }
 };
 
+// ---------- Notifications pre-prompt banner (dismissible, weekly cooldown) ----------
+// Browsers permanently remember a Block. Once that happens we can't ever
+// re-ask. So we use a custom banner first, and only call requestPermission()
+// if the user clicks "Turn on". "Not now" is soft (7-day cooldown); "Don't
+// ask again" is permanent (until they clear site data).
+window.Aana.mountNotifyBanner = async function () {
+  try {
+    if (document.getElementById('an-notify-banner')) return;
+    if (!window.Aana.pushSupported()) return;
+
+    // Respect previous user choices.
+    const permanentSkip = localStorage.getItem('an_notify_never') === '1';
+    if (permanentSkip) return;
+    const dismissedAt = parseInt(localStorage.getItem('an_notify_dismissed_at') || '0', 10);
+    if (dismissedAt && (Date.now() - dismissedAt) < 7 * 86400 * 1000) return;
+
+    // Only ask when we genuinely have a choice to make.
+    if (Notification.permission !== 'default') return;
+    const status = await window.Aana.pushStatus();
+    if (status === 'subscribed') return;
+
+    const banner = document.createElement('div');
+    banner.id = 'an-notify-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.style.cssText = [
+      'position:fixed', 'left:0', 'right:0', 'bottom:0', 'z-index:60',
+      'background:#ffffff', 'border-top:1px solid #e5e7eb',
+      'box-shadow:0 -4px 20px rgba(0,0,0,0.08)',
+      'padding:12px 14px', 'display:flex', 'align-items:center', 'gap:10px',
+      'font-family:Inter,ui-sans-serif,system-ui', 'flex-wrap:wrap'
+    ].join(';');
+    banner.innerHTML = [
+      '<img src="/justaah-200x200.png" alt="" style="width:40px;height:40px;flex-shrink:0;border-radius:8px">',
+      '<div style="flex:1;min-width:180px">',
+        '<div style="font-weight:600;font-size:14px;color:#1a1a2e">Get notified on new DMs and matches</div>',
+        '<div style="font-size:12px;color:#6b7280;margin-top:2px">We\'ll only ping you for direct messages and strong interest matches.</div>',
+      '</div>',
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">',
+        '<button id="an-notify-never" style="background:transparent;border:0;color:#6b7280;font-size:12px;padding:6px 4px;cursor:pointer;text-decoration:underline">Don\'t ask again</button>',
+        '<button id="an-notify-later" style="background:#f3f4f6;color:#374151;border:0;padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer">Not now</button>',
+        '<button id="an-notify-yes"   style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer">Turn on</button>',
+      '</div>',
+    ].join('');
+    document.body.appendChild(banner);
+
+    banner.querySelector('#an-notify-later').addEventListener('click', () => {
+      localStorage.setItem('an_notify_dismissed_at', String(Date.now()));
+      banner.remove();
+    });
+    banner.querySelector('#an-notify-never').addEventListener('click', () => {
+      localStorage.setItem('an_notify_never', '1');
+      banner.remove();
+    });
+    banner.querySelector('#an-notify-yes').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Enabling…';
+      try {
+        await window.Aana.enablePush();
+      } catch (err) {
+        // Surface denial/failure without blocking future prompts if they later
+        // un-deny in browser settings. We don't set the permanent flag here.
+        localStorage.setItem('an_notify_dismissed_at', String(Date.now()));
+      } finally {
+        banner.remove();
+      }
+    });
+  } catch (e) { /* never break the page for a banner */ }
+};
+
 window.Aana.disablePush = async () => {
   if (!window.Aana.pushSupported()) return true;
   const reg = await navigator.serviceWorker.getRegistration();

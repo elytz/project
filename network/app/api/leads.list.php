@@ -52,16 +52,20 @@ foreach ($matches as $m) {
     // Don't surface posts from users I've blocked
     if (in_array((string)$msg['user_id'], $blockedIdStrings, true)) continue;
 
+    $matchedTags = isset($m['matched_tags']) && is_array($m['matched_tags'])
+        ? array_values(array_filter($m['matched_tags'], 'is_string'))
+        : [];
     $out[] = [
-        'id'         => (string)$m['_id'],
-        'message_id' => (string)$m['message_id'],
-        'score'      => (int)($m['score']  ?? 0),
-        'reason'     => (string)($m['reason'] ?? ''),
-        'viewed'     => (bool)($m['viewed'] ?? false),
-        'matched_at' => ($m['matched_at'] instanceof UTCDateTime)
+        'id'           => (string)$m['_id'],
+        'message_id'   => (string)$m['message_id'],
+        'score'        => (int)($m['score']  ?? 0),
+        'reason'       => (string)($m['reason'] ?? ''),
+        'matched_tags' => $matchedTags,
+        'viewed'       => (bool)($m['viewed'] ?? false),
+        'matched_at'   => ($m['matched_at'] instanceof UTCDateTime)
                           ? $m['matched_at']->toDateTime()->format(DATE_ATOM)
                           : null,
-        'message'    => [
+        'message'      => [
             'user_id'   => (string)$msg['user_id'],
             'user_name' => (string)($msg['user_name'] ?? 'Member'),
             'user_role' => (string)($msg['user_role'] ?? ''),

@@ -21,6 +21,8 @@ require_once __DIR__ . '/../lib/db.php';
 require_once __DIR__ . '/../lib/ollama.php';
 require_once __DIR__ . '/../lib/pusher.php';
 require_once __DIR__ . '/../lib/cache.php';
+require_once __DIR__ . '/../lib/tag_matcher.php';
+require_once __DIR__ . '/../lib/push.php';
 
 use MongoDB\BSON\UTCDateTime;
 use MongoDB\BSON\ObjectId;
@@ -86,10 +88,19 @@ function record_audit(array $msg, string $verdict, string $reason, int $ruleBrok
 function handle_approve(array $pending): void
 {
     $messageId = $pending['message_id'];
+
+    // 1. Extract canonical tags BEFORE flipping status, so the doc that gets
+    //    broadcast already has its tags attached.
+    $msgTags = TagMatcher::extract(
+        (string)($pending['tag']  ?? ''),
+        (string)($pending['text'] ?? '')
+    );
+
     Db::collection('messages')->updateOne(
         ['_id' => $messageId],
         ['$set' => [
             'status'     => 'approved',
+            'tags'       => $msgTags,
             'updated_at' => new UTCDateTime(),
         ]]
     );
@@ -108,6 +119,7 @@ function handle_approve(array $pending): void
             'user_role' => $msg['user_role'] ?? '',
             'tag'       => $msg['tag']       ?? '',
             'text'      => $msg['text']      ?? '',
+            'tags'      => $msgTags,
             'created_at'=> ($msg['created_at'] instanceof UTCDateTime)
                             ? $msg['created_at']->toDateTime()->format(DATE_ATOM)
                             : null,
@@ -115,6 +127,111 @@ function handle_approve(array $pending): void
     }
 
     Db::collection('pending_reviews')->deleteOne(['_id' => $pending['_id']]);
+
+    // 2. Match interested users (no LLM in this path) and write user_matches.
+    if ($msg && $msgTags) {
+        $matched = match_users_for_post($msg, $msgTags);
+        if ($matched > 0) log_line("MATCHED {$messageId}: {$matched} user(s) (tags: " . implode(',', $msgTags) . ')');
+    }
+}
+
+/**
+ * Tag-based matching. Constant-cost regardless of user count: one Mongo
+ * intersection query, then in-PHP scoring on the (small) candidate list.
+ */
+function match_users_for_post(array $msg, array $msgTags): int
+{
+    $authorId = $msg['user_id'] ?? null;
+    if (!$authorId || !$msgTags) return 0;
+
+    // Candidate users: verified, not banned, active recently, and at least
+    // ONE of their canonical interests overlaps the message's tags.
+    $cutoff14d = new UTCDateTime((time() - 14 * 86400) * 1000);
+    $cursor = Db::collection('users')->find(
+        [
+            'is_verified'         => true,
+            'is_banned'           => ['$ne' => true],
+            'last_active_at'      => ['$gte' => $cutoff14d],
+            'interests_canonical' => ['$in' => $msgTags],
+            '_id'                 => ['$ne' => $authorId],
+        ],
+        ['projection' => [
+            '_id' => 1, 'interests_canonical' => 1, 'tag_affinity' => 1,
+            'last_active_at' => 1, 'notify' => 1,
+        ]]
+    );
+
+    // Two-way block filter — load once.
+    $authorIdStr = (string)$authorId;
+    $blocks = [];
+    foreach (Db::collection('user_blocks')->find([
+        '$or' => [
+            ['blocker_id' => $authorId],
+            ['blocked_id' => $authorId],
+        ],
+    ]) as $b) {
+        $blocks[(string)$b['blocker_id']] = true;
+        $blocks[(string)$b['blocked_id']] = true;
+    }
+
+    // Score each candidate.
+    $scored = [];
+    foreach ($cursor as $u) {
+        $uidStr = (string)$u['_id'];
+        if (isset($blocks[$uidStr]) && $uidStr !== $authorIdStr) {
+            // Either side blocked the other.
+            continue;
+        }
+        $eval = TagMatcher::scoreMatch($msg, $u);
+        if ($eval['score'] < TagMatcher::minScore()) continue;
+        $scored[] = ['user' => $u, 'eval' => $eval];
+    }
+
+    // Take the top 30 to keep noise down.
+    usort($scored, fn($a, $b) => $b['eval']['score'] <=> $a['eval']['score']);
+    $scored = array_slice($scored, 0, 30);
+
+    $matchesColl = Db::collection('user_matches');
+    $now      = new UTCDateTime();
+    $inserted = 0;
+
+    foreach ($scored as $s) {
+        $u    = $s['user'];
+        $eval = $s['eval'];
+        try {
+            $matchesColl->insertOne([
+                'user_id'      => $u['_id'],
+                'message_id'   => $msg['_id'],
+                'score'        => $eval['score'],
+                'reason'       => $eval['reason'],
+                'matched_tags' => $eval['matched'],
+                'matched_at'   => $now,
+                'viewed'       => false,
+            ]);
+            $inserted++;
+        } catch (Throwable $e) {
+            // Most likely a dup-key on (user_id, message_id) from a re-run. Skip.
+            continue;
+        }
+
+        if ($eval['score'] >= TagMatcher::pushScoreThreshold()) {
+            $wantsPush = ($u['notify']['push_enabled'] ?? true) && ($u['notify']['leads'] ?? true);
+            if ($wantsPush) {
+                try {
+                    Push::sendToUser($u['_id'], [
+                        'title'    => 'New lead match on Aana Network',
+                        'body'     => '[' . ($msg['tag'] ?? '') . '] ' . mb_substr((string)($msg['text'] ?? ''), 0, 120),
+                        'url'      => '/app/leads.php',
+                        'tag'      => 'lead-' . (string)$msg['_id'],
+                        'renotify' => false,
+                    ]);
+                } catch (Throwable $e) {
+                    error_log('[match] push failed: ' . $e->getMessage());
+                }
+            }
+        }
+    }
+    return $inserted;
 }
 
 function handle_reject(array $pending, string $reason, int $ruleBroken): void

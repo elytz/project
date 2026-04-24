@@ -253,6 +253,78 @@ include __DIR__ . '/partials/nav_app.php';
       </div>
     </section>
 
+    <!-- TAGS -->
+    <section x-show="tab === 'tags'" class="space-y-6">
+      <div x-show="tagSuggestions.length" class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
+        <h2 class="text-lg font-semibold mb-1">Pending suggestions</h2>
+        <p class="text-sm text-gray-700 mb-4">
+          The moderation worker noticed these topics in posts but has no matching tag. Promote the ones worth keeping; reject the rest so they're not re-suggested.
+        </p>
+        <div class="space-y-2">
+          <template x-for="s in tagSuggestions" :key="s.id">
+            <div class="flex flex-wrap items-center gap-2 bg-white border border-amber-200 rounded-lg px-3 py-2">
+              <span class="font-semibold text-gray-900" x-text="s.slug"></span>
+              <span class="text-xs text-gray-500" x-text="'suggested in ' + s.count + ' post' + (s.count === 1 ? '' : 's')"></span>
+              <input x-model="s.label" placeholder="Label" class="field-input flex-1 min-w-[120px] max-w-[200px] text-sm py-1.5">
+              <select x-model="s.category" class="field-input text-sm py-1.5 w-auto">
+                <template x-for="c in tagCategories" :key="c">
+                  <option :value="c" x-text="c"></option>
+                </template>
+              </select>
+              <button @click="promoteSuggestion(s)" class="text-sm font-semibold text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 rounded">Promote</button>
+              <button @click="rejectSuggestion(s)" class="text-sm text-red-600 hover:bg-red-50 px-3 py-1.5 rounded">Reject</button>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-lg font-semibold mb-1">Tag vocabulary</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Posts are auto-tagged with these labels by the moderation worker; user interests are matched against the same set.
+          Deactivate a tag to stop using it for new posts (existing matches remain).
+        </p>
+
+        <div class="flex flex-wrap items-end gap-2 mb-5 pb-5 border-b border-gray-100">
+          <div>
+            <label class="field-label">Slug</label>
+            <input x-model="tagDraft.slug" placeholder="e.g. solana" class="field-input" maxlength="30">
+          </div>
+          <div>
+            <label class="field-label">Label</label>
+            <input x-model="tagDraft.label" placeholder="e.g. Solana" class="field-input" maxlength="60">
+          </div>
+          <div>
+            <label class="field-label">Category</label>
+            <select x-model="tagDraft.category" class="field-input">
+              <template x-for="c in tagCategories" :key="c">
+                <option :value="c" x-text="c"></option>
+              </template>
+            </select>
+          </div>
+          <button @click="createTag()" class="btn-brand text-sm py-2.5 px-5">Add tag</button>
+          <span x-show="tagError" class="text-sm text-red-600" x-text="tagError"></span>
+        </div>
+
+        <template x-for="cat in tagCategories" :key="cat">
+          <div class="mb-4" x-show="tags.some(t => t.category === cat)">
+            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2" x-text="cat"></div>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="t in tags.filter(x => x.category === cat)" :key="t.id">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm"
+                     :class="t.active ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-gray-200 bg-gray-50 text-gray-500'">
+                  <span class="font-medium" x-text="t.slug"></span>
+                  <span class="text-xs text-gray-500" x-text="'(' + t.label + ')'"></span>
+                  <button @click="toggleTag(t)" class="text-xs underline" x-text="t.active ? 'deactivate' : 'activate'"></button>
+                  <button @click="deleteTag(t)" class="text-xs text-red-600 hover:underline">×</button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
     <!-- DONATIONS -->
     <section x-show="tab === 'donations'">
       <div class="mb-4 flex gap-2 flex-wrap">
@@ -459,6 +531,7 @@ include __DIR__ . '/partials/nav_app.php';
         { id: 'moderation', label: 'Moderation' },
         { id: 'reports',    label: 'Reports' },
         { id: 'rules',      label: 'Rules' },
+        { id: 'tags',       label: 'Tags' },
         { id: 'donations',  label: 'Donations' },
         { id: 'feedback',   label: 'Feedback' },
         { id: 'settings',   label: 'Settings' },
@@ -488,9 +561,68 @@ include __DIR__ . '/partials/nav_app.php';
         if (id === 'moderation') this.loadMod();
         if (id === 'reports')    this.loadReports();
         if (id === 'rules')      this.loadRules();
+        if (id === 'tags')       this.loadTags();
         if (id === 'donations')  this.loadDonations();
         if (id === 'feedback')   this.loadFeedback();
         if (id === 'settings')   this.loadSettings();
+      },
+
+      tags: [], tagDraft: { slug: '', label: '', category: 'tech' }, tagError: '',
+      tagCategories: ['tech', 'domain', 'function', 'intent', 'geo', 'other'],
+      tagSuggestions: [],
+
+      async loadTags() {
+        const r = await fetch('/app/api/admin.tags.php');
+        const d = await r.json();
+        if (d.success) {
+          this.tags = d.tags;
+          this.tagSuggestions = (d.suggestions || []).map(s => ({ ...s, label: s.slug.replace(/-/g, ' '), category: 'other' }));
+        }
+      },
+      async promoteSuggestion(s) {
+        if (!s.label) { alert('Enter a label'); return; }
+        const r = await fetch('/app/api/admin.tags.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'promote_suggestion', id: s.id, label: s.label, category: s.category }),
+        });
+        const d = await r.json();
+        if (!d.success) { alert(d.error || 'Failed'); return; }
+        if (d.already_existed) alert(d.message || 'Tag already existed');
+        this.loadTags();
+      },
+      async rejectSuggestion(s) {
+        await fetch('/app/api/admin.tags.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reject_suggestion', id: s.id }),
+        });
+        this.loadTags();
+      },
+      async createTag() {
+        this.tagError = '';
+        if (!this.tagDraft.slug || !this.tagDraft.label) { this.tagError = 'Slug and label required'; return; }
+        const r = await fetch('/app/api/admin.tags.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'create', ...this.tagDraft }),
+        });
+        const d = await r.json();
+        if (!d.success) { this.tagError = d.error || 'Failed'; return; }
+        this.tagDraft = { slug: '', label: '', category: this.tagDraft.category };
+        this.loadTags();
+      },
+      async toggleTag(t) {
+        await fetch('/app/api/admin.tags.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'toggle', id: t.id, active: !t.active }),
+        });
+        this.loadTags();
+      },
+      async deleteTag(t) {
+        if (!confirm(`Delete tag "${t.slug}"? Existing matches stay; new posts won't get this tag.`)) return;
+        await fetch('/app/api/admin.tags.php', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id: t.id }),
+        });
+        this.loadTags();
       },
 
       async loadSettings() {

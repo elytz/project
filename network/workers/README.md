@@ -164,10 +164,14 @@ Admins can also see the same data under **Admin → Moderation** in the UI.
   **Admin → Rules** and the worker picks them up on the next batch (no
   restart required).
 
-- **`match-interests.php`** — long-running, 5-minute poll. Scores recent
-  group messages against each member's declared interests and populates
-  `user_matches` (powers the **My Leads** page). Uses Ollama via the same
-  local endpoint, so keep Ollama running if you want this worker too.
+- **Lead matching** — happens *inside* `moderate-worker.php` now. As soon as
+  a post is approved, the worker extracts up to 5 canonical tags from the
+  post (one Ollama call), then runs an indexed Mongo intersection query
+  against `users.interests_canonical` to find matches and writes them to
+  `user_matches`. No separate worker, no 5-minute lag — matches appear
+  within ~10s of moderation. Cost is **O(messages)** instead of
+  O(messages × users). The vocabulary lives in `tag_vocab` and is editable
+  from **Admin → Tags**; seed it with `php scripts/seed-tag-vocab.php`.
 
 - **`archive-messages.php`** — daily cron, not long-running. Moves group
   messages older than 90 days into `messages_archive` to keep the feed

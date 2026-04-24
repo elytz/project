@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../lib/config.php';
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/auth.php';
 require_once __DIR__ . '/../../lib/http.php';
+require_once __DIR__ . '/../../lib/tag_matcher.php';
 
 use MongoDB\BSON\UTCDateTime;
 
@@ -34,21 +35,23 @@ if ($whatYouDo === '')                                    $errors[] = 'Tell us w
 if ($linkedin !== '' && !Http::validUrl($linkedin))       $errors[] = 'LinkedIn must be a valid URL';
 if ($errors) Http::jsonError(400, implode('. ', $errors));
 
-$interestsList = array_values(array_filter(array_map('trim', explode(',', $interests)), fn($s) => $s !== ''));
+$interestsList      = array_values(array_filter(array_map('trim', explode(',', $interests)), fn($s) => $s !== ''));
+$interestsCanonical = TagMatcher::canonicalizeInterestsFast($interests);
 
 Db::collection('users')->updateOne(
     ['_id' => $user['_id']],
     ['$set' => [
-        'name'           => $name,
-        'location'       => ['country' => $country, 'city' => $city],
-        'role'           => $role,
-        'what_you_do'    => $whatYouDo,
-        'what_i_solve'   => $whatISolve,
-        'what_i_expect'  => $whatIExpect,
-        'bio'            => $bio !== '' ? $bio : null,
-        'interests'      => $interestsList,
-        'linkedin'       => $linkedin !== '' ? $linkedin : null,
-        'updated_at'     => new UTCDateTime(),
+        'name'                => $name,
+        'location'            => ['country' => $country, 'city' => $city],
+        'role'                => $role,
+        'what_you_do'         => $whatYouDo,
+        'what_i_solve'        => $whatISolve,
+        'what_i_expect'       => $whatIExpect,
+        'bio'                 => $bio !== '' ? $bio : null,
+        'interests'           => $interestsList,
+        'interests_canonical' => $interestsCanonical,
+        'linkedin'            => $linkedin !== '' ? $linkedin : null,
+        'updated_at'          => new UTCDateTime(),
     ]]
 );
 
